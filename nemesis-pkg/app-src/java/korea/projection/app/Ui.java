@@ -103,18 +103,34 @@ final class Ui {
         return n > 0 ? "바꾼 설정 " + n + "개는 재부팅 뒤 적용됩니다." : "";
     }
 
-    /** 소유자 결정(11-18): 옛 내비(확인된 판보다 오래됨)여도 설치·동글은 막지 않고 이 안내만 노랑으로 보인다 */
-    static final String NAV_OLD_MSG = "내비 업데이트를 권합니다. 호환되지 않을 수 있습니다.";
+    /**
+     * 소유자 결정(11-18): 옛 내비(확인된 판보다 오래됨)여도 설치·동글은 막지 않고 이 안내만 노랑으로 보인다.
+     * 1.8.2(11-29): 동글과 상관없이 모든 차에 늘 보인다. 문구는 패키지가 상태 파일 nav_old_msg로 넘기고, 비었을 때만 이 기본 문구를 쓴다
+     */
+    static final String NAV_OLD_MSG = "내비 버전이 호환 버전(260902)보다 낮습니다. 내비를 업데이트해 주세요.";
 
     /**
-     * 상태 파일 dongle_oldnav=yes이면 옛 내비 안내. 같은 뜻의 "먼저 할 일"(K-5·G-4 내비 업데이트)이 이미 보이면 겹치지 않게 비운다.
-     * 키가 없거나 yes가 아니면(no·옛 패키지 포함) 아무것도 보이지 않는다.
+     * 옛 내비 안내 한 줄. 1.8.2 패키지는 nav_old=yes|no(모든 차)와 nav_old_msg를 쓴다. 그 키가 없는 옛 패키지는 동글 키
+     * dongle_oldnav=yes일 때만 보인다(동글 쪽 안내와 같은 줄이라 하나로 합친다). 같은 뜻의 "먼저 할 일"(K-5·G-4 내비 업데이트)이
+     * 이미 보이면 겹치지 않게 비운다. 키가 없거나 yes가 아니면 아무것도 보이지 않는다.
      */
-    static String navOldNotice(Report r) {
-        if (!"yes".equals(r.get("dongle_oldnav").trim())) return "";
-        String f = r.firstTodo();
+    static String navOldNotice(Report r) { return navOldNotice(r, true); }
+
+    /** firstShown: "먼저 할 일" 줄이 지금 화면에 보이는가(설치 진행 중에는 보이지 않으므로 겹침 비교를 하지 않는다, 리뷰 중간) */
+    static String navOldNotice(Report r, boolean firstShown) {
+        String nav = r.get("nav_old").trim();
+        String msg;
+        if (!nav.isEmpty()) {
+            if (!"yes".equals(nav)) return "";
+            msg = r.get("nav_old_msg").trim();
+            if (msg.isEmpty()) msg = NAV_OLD_MSG;
+        } else {
+            if (!"yes".equals(r.get("dongle_oldnav").trim())) return "";
+            msg = NAV_OLD_MSG;
+        }
+        String f = firstShown ? r.firstTodo() : "";
         if (f.contains("내비") && f.contains("업데이트")) return "";
-        return NAV_OLD_MSG;
+        return msg;
     }
 
     // --- 토글 줄 ---

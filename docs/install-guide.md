@@ -25,8 +25,8 @@
 | 준비물 | 설명 |
 |---|---|
 | 지원 차량 | 차주 제보로 확인된 차는 [README 지원 차량](../README.md#지원-차량) 표에 있습니다(니로·그랜저·쏘나타·K5·K7·쏘렌토·스팅어·벨로스터 N·K3 등). 그 밖의 한국 차도 설치하면 자동으로 시도해 봅니다 |
-| NEMESIS | 1.16 이상이 차에 설치되어 있어야 합니다. 설치 방법: [NEMESIS 안내](https://github.com/xwtk/hmg_nemesis) |
-| HMG-API | 1.0.2 이상이 차에 설치되어 있어야 합니다. 설치 방법: [HMG-API 안내](https://github.com/Open-HMG/HMG-API) |
+| NEMESIS | 1.17.2 이상이 차에 설치되어 있어야 합니다. 설치 방법: [NEMESIS 안내](https://github.com/xwtk/hmg_nemesis) |
+| HMG-API | 1.1.0 이상이 차에 설치되어 있어야 합니다. 설치 방법: [HMG-API 안내](https://github.com/Open-HMG/HMG-API) |
 | HMG-API 무선 모드 | **따로 설치하지 않아도 됩니다.** Korea Projection이 자동으로 설치합니다 |
 | USB 메모리 | **32GB 이하**를 쓰세요. 그보다 크면 Windows에서 FAT32로 포맷할 수 없습니다 |
 | 컴퓨터 | Windows PC 또는 Mac |
@@ -240,6 +240,7 @@ USB를 열었을 때 **`NEMESIS.data`와 `packages` 폴더가 바로 보여야**
 USB에 이전 파일이 있으면 **덮어쓰기**하면 됩니다. 업데이트할지 물으면 **예**를 누르세요.
 
 - **1.8.1은 1.7.3 이상(1.8.0, 1.8.1 베타 포함)에서만 바로 업데이트됩니다.** 1.7.2 이하(1.7.0·1.7.1, 1.6.x 포함)에서 올릴 때는 NEMESIS Manager에서 Korea Projection을 **Uninstall** → [내비 재부팅](#내비-재부팅하는-법) → 새 판 설치 순서로 하세요. 1.7.2 이하의 Wi-Fi 기록이 남은 차(1.7.3을 거쳐 올린 차도 포함)는 상태 화면에 **"구 버전의 기록이 남은 차입니다. 삭제 → 재부팅 → 다시 설치해 주세요."**가 보입니다. 그 안내대로 하세요. 다른 "먼저 할 일"(예: 내비 업데이트 먼저)이 있으면 그 문구가 대신 나옵니다.
+- **1.8.2에서 1.8.1로 되돌릴 때는 [재부팅](#내비-재부팅하는-법)한 뒤 1.8.1을 설치하세요.** USB Wi-Fi 동글을 쓰는 차는 재부팅 없이 설치하면 내비 Wi-Fi와 동글이 겹칠 수 있습니다.
 - 업데이트가 끝나면 Launch 화면 제목의 버전(예: Korea Projection 1.8.1)이 바뀌었는지 확인하세요.
 - **"Operation failed"가 나오면 USB 문제인 경우가 많습니다.** 다른 USB를 FAT32로 포맷해 다시 해 보세요. USB를 바꾸니 설치된 사례가 있습니다([#79](https://github.com/StopDragon/korea-projection/issues/79), [#144](https://github.com/StopDragon/korea-projection/issues/144)).
 - 그래도 안 되면 NEMESIS Manager에서 Korea Projection을 **Uninstall** → [내비 재부팅](#내비-재부팅하는-법) → 새 판을 설치하세요.

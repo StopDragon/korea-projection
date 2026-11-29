@@ -130,7 +130,7 @@
 
 ### USB Wi-Fi 동글
 
-내비에 Wi-Fi 부품이 없거나 모종의 이유로 Wi-Fi 칩이 켜지지 않는 차는 **USB Wi-Fi 동글로 무선 프로젝션을 쓸 수 있습니다.** 아래 세 동글만 지원합니다. ipTIME AX900MINI와 TP-Link Archer T3U Nano는 시험 중입니다.
+내비에 Wi-Fi 부품이 없거나 모종의 이유로 Wi-Fi 칩이 켜지지 않는 차는 **USB Wi-Fi 동글로 무선 프로젝션을 쓸 수 있습니다.** 아래 동글만 지원합니다. ipTIME AX900MINI는 시험 중입니다.
 순서는 의미 없습니다. 아무거나 구입하셔도 무방합니다.
 
 - **1.8.0부터** 씁니다. 상태 화면 "고급"에서 **USB Wi-Fi 동글 사용**을 켜고, 시동을 끈 사이에 동글을 꽂아 둔 채 시동하세요. 동글은 꽂아 두고 쓰면 됩니다.
@@ -138,7 +138,7 @@
 
 | A3000MINI | Archer T3U | NX-AC1300 | AX900MINI | Archer T3U Nano |
 |:---:|:---:|:---:|:---:|:---:|
-| ✅ 지원 | ✅ 지원 | ✅ 지원 | 🧪 시험 중 | 🧪 시험 중 |
+| ✅ 지원 | ✅ 지원 | ✅ 지원 | 🧪 시험 중 | ✅ 지원 |
 | <a href="https://link.coupang.com/a/iXNYt01jtk" target="_blank" referrerpolicy="unsafe-url"><img src="https://image12.coupangcdn.com/image/affiliate/banner/cf9de031daec3c9a00fdcb347efbaea8@2x.jpg" alt="ipTIME 내장안테나, A3000mini, 1세트" width="120" height="240"></a> | <a href="https://link.coupang.com/a/iXN1dqkVMa" target="_blank" referrerpolicy="unsafe-url"><img src="https://image7.coupangcdn.com/image/affiliate/banner/69b6862cd8ced409fc2fa16ad3f57934@2x.jpg" alt="티피링크 AC1300 미니 MU MIMO USB 무선 랜카드, 1개, Archer T3U" width="120" height="240"></a> | <a href="https://link.coupang.com/a/iXN7tgiIou" target="_blank" referrerpolicy="unsafe-url"><img src="https://img2c.coupangcdn.com/image/affiliate/banner/b4114151589e2d58e37e4b71dea9654b@2x.jpg" alt="넥시 802.11ac 듀얼밴드 내장안테나 USB 3.0 무선랜카드, NX-AC1300, 1개" width="120" height="240"></a> | <a href="https://link.coupang.com/a/iXNKblfKgu" target="_blank" referrerpolicy="unsafe-url"><img src="https://image5.coupangcdn.com/image/affiliate/banner/2b7c1942b78b15ba5a47df55c914ebd8@2x.jpg" alt="ipTIME 무선랜카드, 1개, AX900MINI" width="120" height="240"></a> | <a href="https://link.coupang.com/a/iXOccLXJf2" target="_blank" referrerpolicy="unsafe-url"><img src="https://image1.coupangcdn.com/image/affiliate/banner/aff79e464105b5aaf675f9d31fa78dcf@2x.jpg" alt="티피링크 AC1300 MU-MIMO USB 어댑터, Archer T3U Nano, 1개" width="120" height="240"></a> |
 
 > 이 링크를 통해 구매하시면, 개발자가 소정의 수수료를 쿠팡에게 제공받습니다. 개발에 큰 도움이 됩니다.
@@ -154,8 +154,8 @@
 <br>
 ## 필요한 것
 
-1. **NEMESIS** 1.16 이상
-2. **HMG-API** 1.0.2 이상
+1. **NEMESIS** 1.17.2 이상
+2. **HMG-API** 1.1.0 이상
 3. **Korea Projection** (이 패키지)
 
 나머지는 Korea Projection이 알아서 갖춥니다.
@@ -188,6 +188,8 @@
 6. 폰에서 무선 카플레이(또는 무선 안드로이드 오토)를 연결합니다.
 
 예전 버전에서 업데이트할 때도 같은 방법으로 설치하면 됩니다. 단 **1.8.1은 1.7.3 이상(1.8.0, 1.8.1 베타 포함)에서만 바로 업데이트**됩니다. 1.7.2 이하는 먼저 삭제 → 재부팅 → 설치하세요([업데이트하는 법](docs/install-guide.md#업데이트하는-법)).
+
+1.8.2에서 1.8.1로 되돌릴 때는 **재부팅한 뒤** 1.8.1을 설치하세요. 동글을 쓰는 차는 재부팅 없이 설치하면 내비 Wi-Fi와 동글이 겹칠 수 있습니다.
 
 NEMESIS Manager의 Package Store에 올라간 판은 최신이 아닐 수 있습니다. 최신 판은 위 방법대로 릴리스의 USB 묶음으로 설치하세요.
 

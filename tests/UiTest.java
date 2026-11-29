@@ -109,7 +109,14 @@ public class UiTest {
         check("먼저 할 일이 이미 내비 업데이트면 겹치지 않음",
             Ui.navOldNotice(rep("dongle_oldnav=yes\nfirst=먼저 할 일: 내비 버전이 확인된 차(260902)보다 구버전입니다. 내비를 업데이트한 뒤 다시 설치해 주세요.\nfirst_lv=1\n")).isEmpty());
         check("다른 먼저 할 일(ADB TCP)과는 함께 보임", Ui.NAV_OLD_MSG.equals(Ui.navOldNotice(rep("dongle_oldnav=yes\nfirst=먼저 할 일: ADB TCP가 켜져 있습니다.\n"))));
-        check("옛 내비 문구는 두 문장 이하·짧게", Ui.NAV_OLD_MSG.length() <= 40 && Ui.NAV_OLD_MSG.split("\\.").length <= 2);
+        check("옛 내비 문구는 두 문장 이하·짧게(1.8.2 문구 길이 45자 이하)", Ui.NAV_OLD_MSG.length() <= 45 && Ui.NAV_OLD_MSG.split("\\.").length <= 2);
+        // 1.8.2(11-29): 모든 차의 nav_old 키. 문구는 패키지 nav_old_msg를 그대로, 비면 기본 문구. 이 키가 있으면 동글 키는 보지 않음(한 줄로 합침)
+        check("1.8.2 nav_old=yes → 패키지 문구 그대로", "내비 버전이 호환 버전(260902)보다 낮습니다. 내비를 업데이트해 주세요.".equals(Ui.navOldNotice(rep("nav_old=yes\nnav_old_msg=내비 버전이 호환 버전(260902)보다 낮습니다. 내비를 업데이트해 주세요.\n"))));
+        check("1.8.2 nav_old=yes, 문구 빈 값 → 기본 문구", Ui.NAV_OLD_MSG.equals(Ui.navOldNotice(rep("nav_old=yes\nnav_old_msg=\n"))));
+        check("1.8.2 nav_old=no면 dongle_oldnav=yes여도 안내 없음(새 키가 앞섬)", Ui.navOldNotice(rep("nav_old=no\ndongle_oldnav=yes\n")).isEmpty());
+        check("1.8.2 nav_old=yes와 dongle_oldnav=yes가 함께여도 한 줄(패키지 문구)", "가".equals(Ui.navOldNotice(rep("nav_old=yes\nnav_old_msg=가\ndongle_oldnav=yes\n"))));
+        check("1.8.2 설치 진행 중(먼저 할 일 줄이 안 보임)에는 먼저 할 일이 내비 업데이트여도 옛 내비 줄을 보임", "가".equals(Ui.navOldNotice(rep("nav_old=yes\nnav_old_msg=가\nfirst=먼저 할 일: 내비 버전이 확인된 차(260902)보다 구버전입니다. 내비를 업데이트한 뒤 다시 설치해 주세요.\n"), false)));
+        check("1.8.2 nav_old=yes여도 먼저 할 일이 내비 업데이트면 겹치지 않음", Ui.navOldNotice(rep("nav_old=yes\nnav_old_msg=가\nfirst=먼저 할 일: 내비 버전이 확인된 차(260902)보다 구버전입니다. 내비를 업데이트한 뒤 다시 설치해 주세요.\n")).isEmpty());
         Report tam = Report.parse(BASE.replace("verdict=ready", "verdict=tampered").replace("verdict_lv=0", "verdict_lv=2")
             .replace("verdict_msg=무선 카플레이·안드로이드 오토 준비됨.", "verdict_msg=변조된 Korea Projection입니다. 지우고 공식 안내대로 다시 설치해 주세요."));
         check("변조 판정 → 빨강 상태 줄, 문구 그대로", Ui.tampered(tam) && tam.level() == 2 && tam.verdict().startsWith("변조된 Korea Projection입니다"));

@@ -16,6 +16,8 @@ has_bb && stop_all
 fw_aa_down
 # 베타 3(리뷰 L3): 디버그 로그 파이프(logcat|grep|awk)도 멈춘다(지운 $W에 재부팅 전까지 계속 쓰지 않게). 이번 부팅 것만(killlog가 부팅 id를 봄)
 has_bb && killlog
+# 1.8.2 P-3: 디버그 기록 속성(무선 모드가 읽음)을 0으로(지울 때·업데이트 때. 업데이트면 새 서비스가 시작하며 다시 맞춘다). 실패해도 계속
+setprop sys.kp.debug 0 2>/dev/null
 # 1.8.0 정식(P3·P4): AA 로그를 계속 받던 logcat도 멈춘다(busybox가 없어도: read·kill만 씀, 이번 부팅·이름이 logcat일 때만)
 aalog_kill
 # 1.8.0 정식 2차 리뷰 L3: 앱 응답 파일(apcfg.val·.tmp, 값이 들어 있을 수 있음)을 지운다(있을 때만 rm)

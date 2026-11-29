@@ -144,7 +144,8 @@ chip_fail_evidence() {
 # 1.8.0 정식(11-24 메인): README ✅ LX2PE(#554 더 뉴 팰리세이드, 동글로 무선 AA)를 더했다(56종). 판 260902는 리포트에서 읽음.
 # 1.8.0 정식(11-24 메인): README ✅ TAMPE(#306 레이 2023, 동글로 무선 카플레이)를 더했다(57종).
 # 1.8.1(11-25 메인): README ✅ 4종(AEPEHEV #303·CN7HEVPE #520·CN7PE #519·HREV24 #230)을 더했다(61종). AEPEHEV는 내비 V038 260404에서 확인됨.
-CARS_SEEN='IGPE.KOR.*.260902 IGPE21.KOR.*.260902 IGPEHEV.KOR.*.260902 DN822HEV.KOR.*.260902 JSN.KOR.*.260902 LX2.KOR.*.260902 CN7.KOR.*.260902 CN7HEV.KOR.*.260902 TMFL.KOR.*.260902 AX1.KOR.*.260902 DN8.KOR.*.260902 NX4HEV.KOR.*.260902 NX4.KOR.*.260902 DEPEHEV.KOR.*.260902 DEPEPHEV.KOR.*.260902 SG2EV.KOR.*.260902 DL3HEV.KOR.*.260902 DL3HEV22.KOR.*.260902 YGPE.KOR.*.260902 YGPEHEV.KOR.*.260902 MQ422HEV.KOR.*.260902 MQ422.KOR.*.260902 MQ4HEV.KOR.*.260902 BDPE.KOR.* GL3HEV.KOR.*.260902 OSEV.KOR.*.260902 CKPE.KOR.*.260902 SK3EV.KOR.*.260902 SP221.KOR.*.260902 IKFL.KOR.*.260902 DL322.KOR.*.260902 KA422.KOR.*.260902 CVEV.KOR.*.260902 TAM22.KOR.*.260604 CKPE22.KOR.*.260902 CN7N.KOR.*.260902 DE22EV.KOR.*.260902 HM21.KOR.*.260902 KA4.KOR.*.260902 MQ4.KOR.*.260902 NEEV.KOR.*.260902 SG2HEV.KOR.*.260902 SP222.KOR.*.260902 DL3.KOR.*.260902 GL3.KOR.*.260902 IGPE21HEV.KOR.*.260902 NQ5HEV.KOR.*.260902 DN8HEV.KOR.*.260902 OSHEV.KOR.*.260902 CN7HEV22.KOR.*.260902 HREV22.KOR.*.260902 DE_E_22.KOR.*.260902 TMHEV.KOR.*.260902 NQ5.KOR.*.260902 SP2PE.KOR.*.260902 LX2PE.KOR.*.260902 TAMPE.KOR.*.260902 AEPEHEV.KOR.*.260404 CN7HEVPE.KOR.*.260902 CN7PE.KOR.*.260902 HREV24.KOR.*.260902'
+# 1.8.2(11-29 메인): README ✅ 3종(AEPEPHEV #59·CEEV #522·QX21 #658)을 더했다(64종). QX21은 내비 V038 260604에서 확인됨. NQ5는 이미 있어 그대로(#77 2020 가솔린 줄도 ✅로 바꿈).
+CARS_SEEN='IGPE.KOR.*.260902 IGPE21.KOR.*.260902 IGPEHEV.KOR.*.260902 DN822HEV.KOR.*.260902 JSN.KOR.*.260902 LX2.KOR.*.260902 CN7.KOR.*.260902 CN7HEV.KOR.*.260902 TMFL.KOR.*.260902 AX1.KOR.*.260902 DN8.KOR.*.260902 NX4HEV.KOR.*.260902 NX4.KOR.*.260902 DEPEHEV.KOR.*.260902 DEPEPHEV.KOR.*.260902 SG2EV.KOR.*.260902 DL3HEV.KOR.*.260902 DL3HEV22.KOR.*.260902 YGPE.KOR.*.260902 YGPEHEV.KOR.*.260902 MQ422HEV.KOR.*.260902 MQ422.KOR.*.260902 MQ4HEV.KOR.*.260902 BDPE.KOR.* GL3HEV.KOR.*.260902 OSEV.KOR.*.260902 CKPE.KOR.*.260902 SK3EV.KOR.*.260902 SP221.KOR.*.260902 IKFL.KOR.*.260902 DL322.KOR.*.260902 KA422.KOR.*.260902 CVEV.KOR.*.260902 TAM22.KOR.*.260604 CKPE22.KOR.*.260902 CN7N.KOR.*.260902 DE22EV.KOR.*.260902 HM21.KOR.*.260902 KA4.KOR.*.260902 MQ4.KOR.*.260902 NEEV.KOR.*.260902 SG2HEV.KOR.*.260902 SP222.KOR.*.260902 DL3.KOR.*.260902 GL3.KOR.*.260902 IGPE21HEV.KOR.*.260902 NQ5HEV.KOR.*.260902 DN8HEV.KOR.*.260902 OSHEV.KOR.*.260902 CN7HEV22.KOR.*.260902 HREV22.KOR.*.260902 DE_E_22.KOR.*.260902 TMHEV.KOR.*.260902 NQ5.KOR.*.260902 SP2PE.KOR.*.260902 LX2PE.KOR.*.260902 TAMPE.KOR.*.260902 AEPEHEV.KOR.*.260404 CN7HEVPE.KOR.*.260902 CN7PE.KOR.*.260902 HREV24.KOR.*.260902 AEPEPHEV.KOR.*.260902 CEEV.KOR.*.260902 QX21.KOR.*.260604'
 # 1.7.3(G-4): 차종 코드만 같고 내비 버전(펌웨어 끝 6자리 날짜)이 다를 때를 보려고, 버전을 빼고 차종 코드만 본다
 # 1.7.4(B-5): 그 차종이 확인된 내비 버전(목록 끝 6자리)을 _CMD에 둔다. 레이 TAM22는 260604에서 확인돼 260902가 기준이 아니다.
 # 버전 없이 적힌 차종(BDPE.KOR.*)은 빈 값. 하위 셸 없이 값만 넣는다
@@ -811,7 +812,7 @@ up() {
   # 리뷰 낮음 5: 순정 드라이버를 내린 부팅에 동글 길이 막혔으면(막힘·내리다 멈춤) 30초마다 다시 띄우지 않는다(재부팅 안내만)
   case "$DG_ST" in blocked|rmstuck) dg_rm_now && return 0 ;; esac
   # 시험판 5: 동글이 wlan0을 잡은 채 이번 부팅 동글 AP를 그만둔 상태(noap)·동글 드라이버를 못 내린 상태(nodevstuck)는 띄우지 않는다
-  case "$DG_ST" in noap|nodevstuck|nobind|reupmax|bcmlate) return 0 ;; esac
+  case "$DG_ST" in noap|nodevstuck|nobind|chipswap|reupmax|bcmlate) return 0 ;; esac
   # 시험판 6(F1): 동글 길에서 wlan0이 아직 없으면(꽂기 전·뽑힌 사이) hostapd·dnsmasq를 띄우지 않는다. 띄워도 장치가 없어 바로 끝나고,
   # 그때마다 남긴 "AP 시작" 표시가 다음 부팅의 hang 판정에서 위험 단계로 잡혔다(다섯 번째 A). wlan0이 생기면 다음 점검(또는 깨우기)이 띄운다
   if dg_using && [ ! -d $WLAN ]; then return 0; fi
@@ -1290,6 +1291,7 @@ stock_ap_mode() {
       log "순정 카플레이 AP가 꺼짐: 순정이 다시 켤 때까지 기다림(우리 핫스팟은 켜지 않음, 지금 판정 $_k)"
     fi
     pf_mark; wifi_events; pf_lap TW; aa_events; pf_lap TA; cp_watch
+    p3_tick
     req_tick
     perf_tick
   done
@@ -1562,6 +1564,62 @@ AAEV_MAX=${AAEV_MAX:-20}
 # 정식 F7: 30초 회차마다 남기는 화면 줄(카플레이 화면·AA 화면) 상한. 같은 줄이 연달아 오면 한 줄로 묶고, 넘는 줄은 개수만 남긴다.
 # #580의 한 번 멈춤·복구(4초)가 17줄이라 그 한 번은 다 남게 30으로 둔다(ap.log 크기 상한은 aplog_rotate가 따로 지킴)
 SCRMAX=${SCRMAX:-30}
+# --- 1.8.2 P-3(freeze.md 9-2): 멈춘 순간 기록의 패키지 몫 ---
+# 0.2초 칸과 공백 재기는 무선 모드(DiPO·GPM 프로세스)가 맡아 HMG-API 로그에 "P-3 …" 줄(숫자만)로 남긴다. 패키지는 30초 점검에서
+#  ① 새로 생긴 "P-3" 줄을 $P3F(재부팅해도 남음, 상한 P3_MAX, 넘으면 .1 하나로 돌림)로 옮겨 3-log·4-debug 창에서 밀려나지 않게 하고,
+#  ② 덤프 표시 줄("P-3 dump …")이 새로 보이면 그때 한 번 커널 Wi-Fi 줄(dg_kmsg로 걸러 MAC·번호를 가림, 부팅 뒤 지금보다 P3_KWIN초 앞부터,
+#     bcmdhd·88x2bu·8851bu·공통 Wi-Fi 줄만, 많아야 40줄)을 "P-3 kmsg" 머리와 함께 덧붙인다. 한 부팅에 P3_KMAX번까지.
+# 새 반복 작업은 없다(기존 30초 점검 안에서 한 번). HMG-API 로그가 그 뒤 바뀌지 않았으면 읽지 않는다. 숫자 줄이지만 MAC·IP 꼴은 한 번 더 가린다
+P3F=${P3F:-$W/p3.log}
+P3_MAX=${P3_MAX:-204800}
+P3_KWIN=${P3_KWIN:-60}
+P3_KMAX=${P3_KMAX:-10}
+P3_HMGLOG=${P3_HMGLOG:-${HMGLOG:-/data/hmgapi/logs/hmgapi}}
+p3_tick() {
+  [ -f $P3_HMGLOG/log.log ] || return 0
+  # 리뷰 중간 2: 표시 파일이 로그보다 엄격히 새로울 때만 건너뛴다(같은 초에 쓰인 줄을 놓치지 않게, 같은 초면 한 번 더 읽음)
+  [ -f $W/p3.stamp ] && [ $W/p3.stamp -nt $P3_HMGLOG/log.log ] && return 0
+  : 2>/dev/null > $W/p3.stamp
+  _p3l=; [ -f $W/p3.last ] && _p3l=$(cat $W/p3.last 2>/dev/null)
+  # 지난번에 옮긴 마지막 줄 다음부터(회전으로 그 줄이 없으면 남은 P-3 줄 모두). 리뷰 낮음: grep으로 먼저 거르고(CPU),
+  # "P-3 "은 줄 앞이나 빈칸 뒤에 올 때만. 마지막 줄은 END의 $0 대신 변수로 넘긴다(옛 busybox awk, 리뷰 중간 1)
+  # 독립 리뷰 낮음 2: busybox 1.8.1에서 확인한 꼴(cat | grep)만 쓴다(파일 이름 빼기 옵션은 쓰지 않음)
+  $BB cat $P3_HMGLOG/log.log.1 $P3_HMGLOG/log.log 2>/dev/null | $BB grep "P-3 " 2>/dev/null | $BB awk -v last="$_p3l" -v lf="$W/p3.last.new" '
+    /(^| )P-3 / {
+      gsub(/[0-9A-Fa-f][0-9A-Fa-f]:[0-9A-Fa-f][0-9A-Fa-f]:[0-9A-Fa-f][0-9A-Fa-f]:[0-9A-Fa-f][0-9A-Fa-f]:[0-9A-Fa-f][0-9A-Fa-f]:[0-9A-Fa-f][0-9A-Fa-f]/, "xx:xx:xx:xx:xx:xx")
+      gsub(/[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/, "x.x.x.x")
+      n++; l[n] = $0; if ($0 == last) k = n }
+    END { if (n > 0) { print l[n] > lf; close(lf) }
+      # 독립 리뷰 중간 1: 처음 돌 때 P-3 줄이 하나도 없으면 표시 "-"를 위치로 남긴다(다음 회차부터 새 줄을 모두 옮김, 첫 덤프를 잃지 않게)
+      else if (last == "") { print "-" > lf; close(lf) }
+      # 리뷰 중간 4: 처음 돌 때(옮긴 기록 없음)는 옛 줄을 옮기지 않고 위치만 잡는다(지금 시각의 커널 줄을 옛 덤프에 붙이지 않게)
+      if (last == "") exit
+      for (i = k + 1; i <= n; i++) print l[i] }' 2>/dev/null > $W/p3.new
+  [ -s $W/p3.last.new ] && $BB mv -f $W/p3.last.new $W/p3.last 2>/dev/null
+  rm -f $W/p3.last.new
+  [ -s $W/p3.new ] || { rm -f $W/p3.new; return 0; }
+  $BB cat $W/p3.new 2>/dev/null >> $P3F
+  # 덤프 표시 줄이 있으면 커널 Wi-Fi 줄을 한 번(이번 부팅 횟수 상한)
+  if $BB grep -q "P-3 dump" $W/p3.new 2>/dev/null; then
+    _p3b=; _p3c=0; [ -f $W/p3.kn ] && read _p3b _p3c < $W/p3.kn 2>/dev/null
+    [ "$_p3b" = "${BID:-none}" ] || _p3c=0
+    case "$_p3c" in ''|*[!0-9]*) _p3c=0 ;; esac
+    if [ $_p3c -lt $P3_KMAX ]; then
+      _p3c=$((_p3c + 1)); echo "${BID:-none} $_p3c" 2>/dev/null > $W/p3.kn
+      # 리뷰 낮음: 공용 _dgu를 덮지 않게 저장했다 되돌린다
+      _p3sv=$_dgu; dg_up_s; _p3u=$_dgu; _dgu=$_p3sv
+      # 독립 리뷰 낮음 3: 창은 dmesg 마지막 시각 기준(내비가 잠들었다 깨면 uptime과 커널 시각이 어긋남). 못 읽으면(0) uptime 기준
+      _p3k=$(dg_kmsg_t); case "$_p3k" in ''|*[!0-9]*|0) _p3k=$_p3u ;; esac
+      { echo "P-3 kmsg up=$_p3u kt=$_p3k n=$_p3c"
+        dg_kmsg $((_p3k - P3_KWIN)) | $BB awk '/CFG80211|cfg80211|dhd|wl_|WLC_E_|RTW|rtw_|8822b|8851b|88x2bu|8851bu|halmac|wlan0|deauth|disassoc|usb [0-9]/ { a[n % 40] = $0; n++ }
+          END { s = n > 40 ? n - 40 : 0; for (i = s; i < n; i++) print a[i % 40]; if (n == 0) print "(커널 Wi-Fi 줄 없음)" }'; } 2>/dev/null >> $P3F
+    fi
+  fi
+  rm -f $W/p3.new
+  _p3s=$($BB wc -c < $P3F 2>/dev/null); _p3s=${_p3s##* }; case "$_p3s" in ''|*[!0-9]*) _p3s=0 ;; esac
+  [ $_p3s -gt $P3_MAX ] && $BB mv -f $P3F $P3F.1 2>/dev/null
+  return 0
+}
 aa_events() {
   # 1.7.4(L-4): 부팅 id는 서비스가 시작할 때 읽어 둔 BID를 쓴다(30초 회차마다 cat을 띄우지 않게, K-7과 같은 방식). BID가 비면 예전처럼 읽음
   _bid=${BID:-$(cat ${BOOT_ID:-/proc/sys/kernel/random/boot_id} 2>/dev/null)}; _bid=${_bid:-none}
@@ -2551,6 +2609,7 @@ dbg_trig() {
   echo "$_dtb" 2>/dev/null > $W/dbgtrig.$2
   dbg_why "$2"
   log "디버그 로그 자동 켬($2, 48시간)"
+  dbg_prop_sync
   # 문제가 보인 그때부터 남긴다(logcat이 버퍼에 남은 몇 분 전 줄부터 씀). 이미 돌면 logstart가 건너뜀
   [ -f $W/debug ] && logstart
   st_push
@@ -2604,8 +2663,20 @@ dbg_seen_check() {
   echo "$_dsl" 2>/dev/null > $BK/debug.seen.tmp && $BB mv -f $BK/debug.seen.tmp $BK/debug.seen 2>/dev/null
   return 0
 }
+# 1.8.2 P-3: 디버그 기록이 켜져 있는가를 속성 sys.kp.debug(1|0)로 알린다. 무선 모드는 앱 권한이라 0700 폴더의 켜기 파일($W/debug)을
+# 볼 수 없어 이 속성을 보고 P-3 측정을 돈다. 켜기 파일이 있으면 1, 없으면 0. 값이 같으면 쓰지 않는다. setprop이 실패해도 늘 0을 돌려준다
+# (서비스는 계속). 켜기 파일을 만들거나 지우는 곳(debug_auto·debug_set·dbg_trig)과 서비스 시작에서 부른다. 지울 때는 preun이 0으로
+DBG_PROP=sys.kp.debug
+dbg_prop_sync() {
+  _dps=0; [ -f $W/debug ] && _dps=1
+  [ "$(getprop $DBG_PROP 2>/dev/null)" = "$_dps" ] && return 0
+  setprop $DBG_PROP $_dps 2>/dev/null
+  return 0
+}
 # 자동 구간 관리: 서비스 시작마다 한 번(인자 start: 시작 횟수를 셈, 설치 표시를 받음) + 자동으로 켜져 있을 때 logrotate에서 점검 20번마다
-debug_auto() {
+# 1.8.2: 끝나면 속성을 켜기 파일에 맞춘다(돌려주는 값은 그대로)
+debug_auto() { debug_auto_core "$@"; _dau=$?; dbg_prop_sync; return $_dau; }
+debug_auto_core() {
   # 베타 3(B3-7): 한 서비스 실행에서 시작 처리(횟수 세기·설치 표시)는 한 번만(softap.conf를 기다리는 길이 먼저 부를 수 있음)
   if [ "$1" = start ] && [ "$DBG_STARTED" = 1 ]; then set --; fi
   [ "$1" = start ] && DBG_STARTED=1
@@ -2654,7 +2725,9 @@ debug_auto() {
 # 차주가 디버그 로그를 켜고 끈다(상태 화면 토글 요청 처리 set_take가 부름).
 # on: 켜짐 표시를 두고 자동 표시를 지워 48시간이 지나도 그대로 둔다(로그 파이프는 다음 서비스 시작부터)
 # off: 끄고 A로 다시 켜지 않게 기록, 지금 자동 구간을 끝내고 로그 파이프를 멈추고 남은 cp.log를 지운다(소유자 결정 11-18)
-debug_set() {
+# 1.8.2: 끝나면 속성을 켜기 파일에 맞춘다(돌려주는 값은 그대로)
+debug_set() { debug_set_core "$@"; _dse=$?; dbg_prop_sync; return $_dse; }
+debug_set_core() {
   case "$1" in
     on) $BB mkdir -p $W && : > $W/debug && $BB rm -f $W/debug.byauto $BK/debug.off ;;
     # 리뷰 낮음 4: 끈 기록을 못 쓰면 실패로 돌려준다(그대로 두면 다음 시작에 다시 자동으로 켜짐)
@@ -2990,9 +3063,9 @@ WIFI_SEEN=${WIFI_SEEN:-$HMGDATA/public/wifi-chip}
 PERMS_OURS=${PERMS_OURS:-$BK/perms.ours}
 MOD_ID=wireless-carplay-aa
 # 패키지에 든 모드 zip의 md5 (busybox 1.8.1에 sha256sum이 없다). zip을 바꾸면 함께 바꾼다.
-MOD_MD5=e19ccea88cf08c0c512d76feaf1711e4
+MOD_MD5=661c30ce50c9f8e491a9503da2098be8
 # 패키지에 든 모드의 버전(mod.json "version"). 1.5.7부터 차에 있는 우리 모드가 이것과 다르면 바꾼다(mod_update).
-MOD_VER=2.4.10
+MOD_VER=2.4.11
 # 1.7.1: 토스트는 쓰지 않는다(CLAUDE.md 1장, 소유자 결정 2026-11-08: 너무 빨리 사라져 차에서 읽을 수 없다).
 # 안내는 ap.log("안내: …")와 상태 화면 앱이 읽는 알림 기록 $NOTICE(644, 비밀값 없음)에 남긴다.
 # 알림 기록은 한 줄에 "<시각(초)> <부팅 id> <문구>", 최근 NOTICE_KEEP줄만. 앱은 이번 부팅의 줄만 보인다.
@@ -4142,7 +4215,7 @@ app_installed() { pm path $APP_ID 2>/dev/null | bbx grep -q "^package:"; }
 # 1.7.3(리뷰 M1): 이 패키지에 든 앱의 versionCode(app-src/AndroidManifest.xml과 같아야 함, stub-test가 확인).
 # install_app이 성공하면 $BK/app.vc(업데이트에도 남음)에 이 값을 적는다. 설치된 앱이 이 판인지는 그 기록으로 본다
 # (pm·dumpsys 출력 꼴에 기대지 않음). 업데이트 때 pm install -r이 실패해 옛 판이 남으면 기록이 달라 Launch가 다시 설치한다.
-APK_VC=46
+APK_VC=47
 app_current() { app_installed && [ "$(cat $BK/app.vc 2>/dev/null)" = "$APK_VC" ]; }
 # 마지막 묶음 L1: 같은 판 설치 실패 횟수($BK/app.fail "<판> <횟수>"). 서명이 다른 앱이 깔린 차 등에서 부팅마다 되풀이하지 않게
 # 옛 앱이 있으면 3번에서 멈춘다(그 뒤에도 상태 화면은 옛 앱으로 열린다). 앱이 아예 없으면 화면이 없으므로 지금처럼 부팅마다 한 번 해 본다
@@ -4297,6 +4370,46 @@ DG_DRV=${DG_DRV:-$APP/drv}
 # (같은 부팅에 업데이트해도 결과를 잃어 영원히 기다리거나 다음 부팅에 hang으로 막히지 않게, 부팅 id로 지난 부팅 것은 가름)
 DG_RCF=${DG_RCF:-$BK/dongle.rc}
 DG_MOD=88x2bu
+# 1.8.2 D2-2: 동글 칩마다 드라이버가 다르다(RTL8822BU → 88x2bu, RTL8851BU → 8851bu). 한 부팅에 하나만 올리고 같은 부팅에 바꾸지 않는다.
+#   고르는 순서: 부팅 때 꽂힌 지원 동글의 모델 → 없으면 마지막으로 본 지원 동글의 칩($DG_CHIPF) → 그것도 없으면 88x2bu.
+#   이번 부팅에 고른 것은 $DG_MODSELF("<boot_id> <모듈>")에 남겨 같은 부팅에 서비스가 다시 시작해도 같은 이름으로 본다.
+#   다른 칩의 동글을 꽂으면(drv와 맞지 않음) 그 부팅은 chipswap으로 끝내고 칩을 기록한다(재부팅하면 그 동글로 시작).
+DG_MODS='88x2bu 8851bu'
+DG_CHIPF=${DG_CHIPF:-$BK/dongle.chip}
+DG_MODSELF=${DG_MODSELF:-$BK/dongle.modsel}
+DG_USBDRVN=rtl88x2bu
+# 모델 이름(DG_MODELS의 셋째 칸) → 모듈 이름. 표에 없는 모델은 88x2bu(1.8.1까지의 동작)
+dg_mod_of() { case "$1" in AX900MINI) echo 8851bu ;; *) echo 88x2bu ;; esac; }
+# 모듈 이름을 정한다(우리 이름이 아니면 88x2bu). USB 드라이버 등록 이름과 다시 붙이기(bind) 경로도 함께
+dg_mod_set() {
+  case "$1" in 8851bu) DG_MOD=8851bu; DG_USBDRVN=rtl8851bu ;; *) DG_MOD=88x2bu; DG_USBDRVN=rtl88x2bu ;; esac
+  DG_88DRV=${DG_88DRV%/*}/$DG_USBDRVN
+}
+# 우리 모듈 이름인가
+dg_mod_ok() { case " $DG_MODS " in *" $1 "*) [ -n "$1" ] ;; *) false ;; esac; }
+# 이번 부팅에 고른 이름이 있으면 그것으로(서비스가 다시 시작함). 있으면 0
+dg_mod_restore() {
+  _dgms1=; _dgms2=; [ -f $DG_MODSELF ] && read _dgms1 _dgms2 < $DG_MODSELF 2>/dev/null
+  [ -n "$BID" ] && [ "$_dgms1" = "$BID" ] && dg_mod_ok "$_dgms2" || return 1
+  dg_mod_set "$_dgms2"; return 0
+}
+# 지원 동글(DG_USB=ok, DG_USBDEV)의 칩을 기록한다(다음 부팅에 동글 없이 시작할 때 쓸 이름)
+# 리뷰 낮음 4: 모델을 못 읽으면(other, 문자열 읽기 실패 등) 고르지도 기록하지도 않는다(1, _dgcs 빈 값)
+dg_chip_save() {
+  _dgcs=; _dgcm=$(dg_model); [ "$_dgcm" = other ] && return 1
+  _dgcs=$(dg_mod_of "$_dgcm")
+  _dgco=; [ -f $DG_CHIPF ] && read _dgco < $DG_CHIPF 2>/dev/null
+  [ "$_dgco" = "$_dgcs" ] || { echo "$_dgcs" 2>/dev/null > $DG_CHIPF.tmp && $BB mv -f $DG_CHIPF.tmp $DG_CHIPF 2>/dev/null; }
+  return 0
+}
+# 이번 부팅에 올릴 이름을 고른다(dg_usb 뒤에 부름)
+# 리뷰 낮음 5: 동글 없이 시동해 기록으로 고를 때 그 칩의 파일이 패키지에 없으면 88x2bu(1.8.1까지의 동작)로
+dg_mod_pick() {
+  if [ "$DG_USB" = ok ] && [ -n "$DG_USBDEV" ] && dg_chip_save; then dg_mod_set "$_dgcs"; return 0; fi
+  _dgco=; [ -f $DG_CHIPF ] && read _dgco < $DG_CHIPF 2>/dev/null
+  if dg_mod_ok "$_dgco" && [ -s $DG_DRV/$DG_G/$_dgco.ko ]; then dg_mod_set "$_dgco"; else dg_mod_set 88x2bu; fi
+  return 0
+}
 DG_MAP='tcc897x:tcc897x tcc803x:tcc803x-a'
 DG_FW=260902
 INSMOD_SYS=${INSMOD_SYS:-/system/bin/insmod}
@@ -4318,6 +4431,8 @@ dg_oldnav() {
 }
 # 같은 이름 모듈이 목록에 있는가(상태 무관)와, 다 올라와 Live인가(리뷰 높음 2: 올리다 멈춘 Loading은 올라간 것이 아님)
 dg_present() { $BB grep -q "^$DG_MOD " ${PROC:-/proc}/modules 2>/dev/null; }
+# 1.8.2: 우리 모듈 이름(88x2bu·8851bu) 가운데 하나라도 목록에 있는가(올리기 전 "다른 패키지가 먼저 올림" 확인용). 있으면 DG_OTHER에 그 이름
+dg_present_any() { DG_OTHER=; for _dgpa in $DG_MODS; do $BB grep -q "^$_dgpa " ${PROC:-/proc}/modules 2>/dev/null && { DG_OTHER=$_dgpa; return 0; }; done; return 1; }
 dg_live() { $BB awk -v m=$DG_MOD '$1 == m && / Live / { f = 1 } END { exit !f }' ${PROC:-/proc}/modules 2>/dev/null; }
 # 시험판 6(F8): 상태가 바뀌면 상태 화면 파일도 다시 쓴다(dg_status_push, 동글 차만·3초에 한 번까지)
 dg_state() { echo "$1 ${2:--}" 2>/dev/null > $W/dongle.state.tmp && $BB mv -f $W/dongle.state.tmp $W/dongle.state 2>/dev/null; dg_status_push; return 0; }
@@ -4435,16 +4550,17 @@ dg_otherpkg() {
   for _dgo in $DG_OTHER_IFS; do [ -e ${SYSNET:-/sys/class/net}/$_dgo ] && { DG_OTHER=$_dgo; return 0; }; done
   return 1
 }
-# --- 1.8.0 DG-3: 동글 판정(지원 동글 3종: ipTIME A3000MINI, NEXI NX-AC1300, TP-Link Archer T3U) ---
+# --- 1.8.0 DG-3: 동글 판정(지원 동글: ipTIME A3000MINI, NEXI NX-AC1300, TP-Link Archer T3U, 1.8.2부터 TP-Link Archer T3U Nano·ipTIME AX900MINI) ---
 # 사용자에게 보이는 상태·리포트 문구에는 판정 결과만 쓴다.
 # 허용 동글이 없을 때: Wi-Fi 칩 회사로 보이는 USB 장치가 있으면 "목록 밖"(notlisted), 없으면 "동글 없음"(nodongle). 문구만 가르는 대략의 판정이다.
 # 1.8.0 정식(A2): 허용 값은 해시로만 둔다(배포 파일에 USB 번호·제품 이름·OUI가 그대로 보이지 않게). 해시는 sha1("kp180|" + 값 + 줄바꿈),
 # 꽂힌 장치에서 읽은 값을 같은 꼴로 해시해(dg_h) 대조한다. 판단 결과(ok·no·unk·id·lax)는 예전과 같다. 목록은 비공개 원본에서
 # sh scripts/dg-hash.sh로 만든다(값은 비공개 문서에만). 입력이 짧아 대입하면 되찾을 수 있다: "그대로 보이지 않게"까지다
 DG_HP='kp180|'
-DG_USB_OK=${DG_USB_OK:-'a058e11a8b4cb4836e19ff30334e96c8f9f595a5 d9ba2add44d51eb5bde27ff962df62c33c61b3fc'}
+DG_USB_OK=${DG_USB_OK:-'a058e11a8b4cb4836e19ff30334e96c8f9f595a5 d9ba2add44d51eb5bde27ff962df62c33c61b3fc 420fcb2c4a82e7c4bb5c197851e936cbf827e96a 6191a2bcab4c54cd3aa6a4e6b432b76d36113309'}
 DG_NAMES=${DG_NAMES:-'a058e11a8b4cb4836e19ff30334e96c8f9f595a5|a8dad9b07cab37b37f113dd43e1cb5245edc666a
-a058e11a8b4cb4836e19ff30334e96c8f9f595a5|bb89c809956bccd6c848a1a347ca4a7109ac94d0'}
+a058e11a8b4cb4836e19ff30334e96c8f9f595a5|bb89c809956bccd6c848a1a347ca4a7109ac94d0
+6191a2bcab4c54cd3aa6a4e6b432b76d36113309|e8d220e97a8721615a4d01a7c0c2ca7bab8528b4'}
 DG_OUI=${DG_OUI:-'a058e11a8b4cb4836e19ff30334e96c8f9f595a5|449ea96bb1e67855dd3e38911e14059e061558c2
 a058e11a8b4cb4836e19ff30334e96c8f9f595a5|72b4ea244ec324f19b39ee41523867403dd895a1
 a058e11a8b4cb4836e19ff30334e96c8f9f595a5|b5a0a38038fd2049cb84c935818186f5c4881842
@@ -4453,10 +4569,20 @@ a058e11a8b4cb4836e19ff30334e96c8f9f595a5|4e3e08a40e466f8d340435f06a51f3a4f549233
 a058e11a8b4cb4836e19ff30334e96c8f9f595a5|1bed37a5cd5d45536674064b438ddb4a23edcc4d
 a058e11a8b4cb4836e19ff30334e96c8f9f595a5|5a8ac8ac17032601fdfbe5483afdc548e6db11e5
 a058e11a8b4cb4836e19ff30334e96c8f9f595a5|c260feca71759a49d0f75eee4193df4bbbb8d034
-a058e11a8b4cb4836e19ff30334e96c8f9f595a5|b2c546e8f7e34a9ad6d9d18c19181e6b1a91f637'}
+a058e11a8b4cb4836e19ff30334e96c8f9f595a5|b2c546e8f7e34a9ad6d9d18c19181e6b1a91f637
+6191a2bcab4c54cd3aa6a4e6b432b76d36113309|38a9f7746cb733dc4f8a0f9fba8120e60ff1eeda
+6191a2bcab4c54cd3aa6a4e6b432b76d36113309|cfd1beea58d3bb620b52b4368987d060181cf1c7
+6191a2bcab4c54cd3aa6a4e6b432b76d36113309|a0f2b0274c8ea0b16ed6a4c0a79a937106c0348b
+6191a2bcab4c54cd3aa6a4e6b432b76d36113309|d287f85039b79ce130bfbb9232cceab06f80951b
+6191a2bcab4c54cd3aa6a4e6b432b76d36113309|f25e4817bd3bce78396d6e6e9a17b3855e41c8ca
+6191a2bcab4c54cd3aa6a4e6b432b76d36113309|e6a2ea72b43930ae9b1d3f04d0c98d005cfd959c
+6191a2bcab4c54cd3aa6a4e6b432b76d36113309|c635eae4e4a32f60961446a380928109565fea4b
+6191a2bcab4c54cd3aa6a4e6b432b76d36113309|dceca3ad0788fae3f84b0c90c6a29565779e2671'}
 DG_MODELS=${DG_MODELS:-'d9ba2add44d51eb5bde27ff962df62c33c61b3fc|*|ArcherT3U
+420fcb2c4a82e7c4bb5c197851e936cbf827e96a|*|ArcherT3UNano
 a058e11a8b4cb4836e19ff30334e96c8f9f595a5|1828030d1fb1f049101802b6adc78168e9aa72b8|A3000MINI
-a058e11a8b4cb4836e19ff30334e96c8f9f595a5|7981d5945859aff5aa8f2539061e06611c887141|NX-AC1300'}
+a058e11a8b4cb4836e19ff30334e96c8f9f595a5|7981d5945859aff5aa8f2539061e06611c887141|NX-AC1300
+6191a2bcab4c54cd3aa6a4e6b432b76d36113309|4e9a1076d94d22bc7ca1db1f6b5ea13cd61d1941|AX900MINI'}
 # 동글 판정(DG-3)
 DG_OUI_ENFORCE=${DG_OUI_ENFORCE:-1}
 DG_OUIF=${DG_OUIF:-$BK/dongle.oui}
@@ -4465,7 +4591,7 @@ DG_OUIVF=${DG_OUIVF:-$BK/dongle.ouiv}
 # 동글 판정(DG-3)
 # 정식(A2·리뷰 L8): 꼴이 바뀌었다. 예전에는 제품 문자열 그대로, 이제는 해시 H("vid:pid|제품") 한 줄에 하나(기본은 비어 있음)
 DG_OUI_LAX=${DG_OUI_LAX-}
-DG_NOTOURS_MSG="지원 목록의 동글이 아닙니다. 지원: ipTIME A3000MINI, NEXI NX-AC1300, TP-Link Archer T3U."
+DG_NOTOURS_MSG="지원 목록의 동글이 아닙니다. 지원: ipTIME A3000MINI·AX900MINI, NEXI NX-AC1300, TP-Link Archer T3U·T3U Nano."
 DG_WIFI_VENDORS='0bda 2357 7392 2001 0b05 0846 148f 0e8d 13b1 20f4 056e 0df6'
 DG_NODONGLE_MSG="USB Wi-Fi 동글이 꽂혀 있지 않습니다. 동글을 꽂고 재부팅해 주세요."
 DG_USBADB_MSG="USB ADB가 켜져 있어 동글을 볼 수 없습니다. USB ADB를 끄고 재부팅해 주세요."
@@ -4475,7 +4601,7 @@ DG_USBADB_MSG="USB ADB가 켜져 있어 동글을 볼 수 없습니다. USB ADB�
 usb_adb_on() {
   case "$(getprop sys.usb.config 2>/dev/null)" in *host*|*mtp*) return 1 ;; *adb*) return 0 ;; *) return 1 ;; esac
 }
-DG_NOTLISTED_MSG="지원 목록의 동글을 찾지 못했습니다. 지원: ipTIME A3000MINI, NEXI NX-AC1300, TP-Link Archer T3U."
+DG_NOTLISTED_MSG="지원 목록의 동글을 찾지 못했습니다. 지원: ipTIME A3000MINI·AX900MINI, NEXI NX-AC1300, TP-Link Archer T3U·T3U Nano."
 # 1.8.0 정식(A2): 값 하나의 해시를 _dgh에(40자리 16진수, 못 구하면 빈 값). 차의 셸에는 printf가 없어 here-doc으로 넘긴다
 dg_h() {
   _dgh=$($BB sha1sum 2>/dev/null <<DGH
@@ -4865,6 +4991,12 @@ dg_model_tick() {
   _dgmc=; _dgmb=; _dgmz=; _dgmw=; [ -f $W/dgmodel.cur ] && read _dgmc _dgmb _dgmz _dgmw < $W/dgmodel.cur 2>/dev/null
   _dgmn=$(cat $CPN 2>/dev/null); case "$_dgmn" in ''|*[!0-9]*) _dgmn=0 ;; esac
   if [ "$_dgm1" != "$_dgmc" ] || [ "$_dgmb" != "$BID" ]; then
+    # 1.8.2 F-1(#645): 동글별 기록은 기록만 한다. 그 부팅 판정(DG_OUIR, dg_oui_tick이 정하고 dg_oui_gate가 AP 관문에 씀)을 덮지 않게
+    # 지금 값을 저장해 두고 이 갈래가 끝날 때 되돌린다(예전에는 판정 ok 1초 뒤 주소를 못 읽은 기록이 unk로 덮어 그 부팅 AP를 막았다)
+    _dgmsv=$DG_OUIR
+    # 리뷰 중간 3: 같은 부팅에 다른 모델로 바뀌었으면(바꿔 꽂음) 그 부팅 판정을 지워 AP 관문이 새 동글로 다시 판정하게 한다
+    # (예전에는 이 갈래의 덮어쓰기가 그 일을 대신했다. 판정 기록 dongle.oui도 지워 같은 부팅 재시작이 옛 결과를 되살리지 않게)
+    if [ -n "$_dgmc" ] && [ "$_dgmb" = "${BID:-none}" ]; then DG_OUIDONE=; DG_OUIWAIT=0; _dgmsv=; rm -f $DG_OUIF; fi
     if [ "$_dgm1" = other ]; then DG_OUIR=unk
     else
       # 동글 판정(DG-3). 리뷰 중간 3: 4번 점검(약 2분)에도 결과가 없으면 "확인 못 함"으로 적는다
@@ -4873,7 +5005,7 @@ dg_model_tick() {
         _dgt1=; _dgt2=0; [ -f $W/dgmodel.try ] && read _dgt1 _dgt2 < $W/dgmodel.try 2>/dev/null
         [ "$_dgt1" = "$_dgm1" ] || _dgt2=0; case "$_dgt2" in ''|*[!0-9]*) _dgt2=0 ;; esac
         _dgt2=$((_dgt2 + 1)); echo "$_dgm1 $_dgt2" 2>/dev/null > $W/dgmodel.try
-        [ $_dgt2 -ge 4 ] || return 0
+        [ $_dgt2 -ge 4 ] || { DG_OUIR=$_dgmsv; return 0; }
         DG_OUIR=unk
       fi
     fi
@@ -4892,6 +5024,7 @@ dg_model_tick() {
     echo "${BID:-none} seen model=$_dgm1 oui=$DG_OUIR" 2>/dev/null >> $DG_MODELF
     dg_last "$_dgm1" no
     log "동글별 기록: $_dgm1 꽂힘, 지원 동글 $(dg_oui_text $DG_OUIR)"
+    DG_OUIR=$_dgmsv
     # 시험판 5(메인 11-23, 운행마다 다른 동글): 부팅 기록에도 그 부팅의 모델을 한 줄(번호는 쓰지 않음)
     dg_boot0 "seen:$_dgm1"
     return 0
@@ -4932,12 +5065,26 @@ dg_pull_tick() {
 }
 
 # --- 1.8.0 동글 판정(DG-3) ---
+# 1.8.2(니로 차 시험 11-29, dongle.md 15절): 주소 파일의 둘째 글자로 로컬 관리 주소(l)인지 제조사 주소(g)인지만 답한다.
+# 주소 값은 셸 변수에 두지 않는다(awk가 파일을 읽고 한 글자만 냄). 못 읽으면 빈 값
+dg_addr_kind() { $BB awk '{ c = toupper(substr($0, 2, 1)); print (index("2367ABEF", c) > 0 ? "l" : "g"); exit }' "$1" 2>/dev/null; }
 dg_oui() {
   DG_OUIR=
   [ -n "$DG_USBDEV" ] || return 0
   dg_names_has "$DG_USBID" || { DG_OUIR=id; return 0; }
-  _dgaf=
-  for _dgi3 in $DG_USBDEV/*:*; do for _dgn3 in $_dgi3/net/*; do [ -f $_dgn3/address ] && { _dgaf=$_dgn3/address; break 2; }; done; done
+  # 1.8.2(dongle.md 15절): 8851bu는 동글 하나에 장치를 둘(wlan0, ap0) 만들고 ap0은 wlan0 주소에 로컬 비트를 켠 값이다.
+  # 글자 순서로 처음 장치를 고르면 ap0을 읽어 늘 no가 됐다. 그래서 wlan* 장치를 먼저 고르고, 없으면 로컬 비트가 꺼진 첫 장치,
+  # 그것도 없으면(로컬 비트 주소만) 처음 장치를 읽어 아래 검사에서 지금처럼 no로 둔다
+  _dgaf=; _dgal=
+  for _dgi3 in $DG_USBDEV/*:*; do for _dgn3 in $_dgi3/net/wlan*; do [ -f $_dgn3/address ] && { _dgaf=$_dgn3/address; break 2; }; done; done
+  if [ -z "$_dgaf" ]; then
+    for _dgi3 in $DG_USBDEV/*:*; do for _dgn3 in $_dgi3/net/*; do
+      [ -f $_dgn3/address ] || continue
+      [ -n "$_dgal" ] || _dgal=$_dgn3/address
+      [ "$(dg_addr_kind $_dgn3/address)" = g ] && { _dgaf=$_dgn3/address; break 2; }
+    done; done
+    [ -n "$_dgaf" ] || _dgaf=$_dgal
+  fi
   [ -n "$_dgaf" ] || return 0
   # 동글 판정(DG-3) 비공개 기록. 값은 셸 변수에 두지 않고 awk가 파일로 바로 쓴다
   $BB awk -v af="$_dgaf" -v b="${BID:-none}" -v id="$DG_USBID" 'BEGIN { a = ""; if ((getline a < af) <= 0) exit
@@ -5093,6 +5240,8 @@ dg_unload() {
   [ -f $BK/dongle.mod ] || return 0
   _dgb=; _dgm=; read _dgb _dgm < $BK/dongle.mod 2>/dev/null
   _dgnow=$(cat ${BOOT_ID:-/proc/sys/kernel/random/boot_id} 2>/dev/null)
+  # 1.8.2: 기록의 이름이 우리 두 이름 가운데 하나면 그 이름으로 본다(8851bu를 올린 부팅)
+  dg_mod_ok "$_dgm" && dg_mod_set "$_dgm"
   if [ "$_dgm" = $DG_MOD ] && [ -n "$_dgnow" ] && [ "$_dgb" = "$_dgnow" ] && dg_live; then
     _dgrm=$RMMOD_SYS; [ -x "$_dgrm" ] || _dgrm="$BB rmmod"
     # 리뷰 높음 2: 하위 셸째 입출력을 떼어 둔다(rmmod가 커널 안에서 멈춰도 NEMESIS의 출력 파이프를 잡고 있지 않게)
@@ -5182,7 +5331,8 @@ dg_auto() {
   [ -n "$_dgwhy" ] || return 0
   dg_usb; [ $DG_USB = ok ] || return 0
   dg_pick || return 0
-  [ -s $DG_DRV/$DG_G/$DG_MOD.ko ] || return 0
+  # 1.8.2: 꽂힌 동글 칩에 맞는 드라이버 파일
+  [ -s $DG_DRV/$DG_G/$(dg_mod_of "$(dg_model)").ko ] || return 0
   dg_otherpkg && return 0
   echo "on $_dgwhy ${BID:-none}" 2>/dev/null > $DG_AUTO.tmp && $BB mv -f $DG_AUTO.tmp $DG_AUTO 2>/dev/null && : 2>/dev/null > $DG_ON
   if [ -f $DG_ON ]; then
@@ -5305,6 +5455,20 @@ DG_REBOOT_CLEAN_MSG="동글을 쓰지 못했습니다. 동글 사용을 끄면 �
 dg_reboot_msg() { _dgrm2=; [ -f $DG_RMF ] && read _dgrm1 _dgrm2 < $DG_RMF 2>/dev/null; if [ "$_dgrm2" = clean ]; then echo "$DG_REBOOT_CLEAN_MSG"; else echo "$DG_REBOOT_MSG"; fi; }
 # 순정 Wi-Fi 드라이버(bcmdhd)가 없고 wlan0도 없음
 dg_bcm_absent() { ! $BB grep -q "^$DG_BUILTIN_MOD " ${PROC:-/proc}/modules 2>/dev/null && [ ! -e ${SYSNET:-/sys/class/net}/$DG_IFNAME ]; }
+# 1.8.2 F-3(#642): Wi-Fi 부품이 없는 차(wifi.nopart: 순정 module_version 3 기록)에서 동글을 켰으면 순정 bcmdhd가 올라와도
+# 장치(wlan0)를 만들지 못한다(칩이 없음). 그런 차는 bcmdhd가 있어도 "내비 Wi-Fi로 감"으로 끝내지 않는다(돌아갈 내장 Wi-Fi가 없음).
+# wlan0이 이미 있으면(무엇이 잡았는지 모름) 예전처럼 막는다. 칩이 보이면 nopart 기록은 지워지므로(wifi_chip_seen 쪽) 이 예외도 풀린다
+dg_bcm_harmless() { [ -f $BK/wifi.nopart ] && [ -f $DG_ON ]; }
+# 동글 드라이버를 올려도 되는가: bcmdhd·wlan0이 없거나, 부품 없는 차라 bcmdhd가 있어도 wlan0이 없음
+dg_bcm_clear() { dg_bcm_absent && return 0; dg_bcm_harmless && [ ! -e ${SYSNET:-/sys/class/net}/$DG_IFNAME ]; }
+# wlan0이 없거나 동글 USB 장치 아래의 네트워크 장치인가(dg_oui가 주소를 읽는 자리와 같음)
+dg_wlan_ours_or_none() {
+  [ -e ${SYSNET:-/sys/class/net}/$DG_IFNAME ] || return 0
+  [ -n "$DG_USBDEV" ] && [ -d "$DG_USBDEV" ] || dg_usb
+  [ -n "$DG_USBDEV" ] || return 1
+  for _dgwo in $DG_USBDEV/*:*; do [ -e $_dgwo/net/$DG_IFNAME ] && return 0; done
+  return 1
+}
 DG_QUIET=${DG_QUIET:-5}
 DG_SETTLE_MAX=${DG_SETTLE_MAX:-900}
 DG_PRE_INS=${DG_PRE_INS:-3}
@@ -5340,7 +5504,7 @@ dg_kmsg() {
     { t = ""; if (match($0, /\[ *[0-9]+\.[0-9]+\]/)) { t = substr($0, RSTART + 1, RLENGTH - 2); gsub(/ /, "", t) } }
     t != "" && (t + 0) < (t0 + 0) { next }
     /[Ss][Ss][Ii][Dd]|[Pp][Ss][Kk]|[Pp]assphrase|[Pp]assword|command line|serialno|androidboot|VID[=:\/ ]|[^ ]PID[=:]|[Vv]endor/ { next }
-    /88x2bu|RTW|rtw_|kp-protect|kpp|bcmdhd|dhd|wl_|cfg80211|wlan0|usb [0-9]|usbcore|dwc_otg|hub|Oops|BUG|Unable to handle|[Pp]anic|lockup|[Ww]atchdog|PC is at|LR is at|Backtrace|Call trace|Kernel|CPU: [0-9]|Comm:|Internal error|Tainted|\[</ {
+    /88x2bu|8851bu|RTW|rtw_|kp-protect|kpp|bcmdhd|dhd|wl_|cfg80211|wlan0|usb [0-9]|usbcore|dwc_otg|hub|Oops|BUG|Unable to handle|[Pp]anic|lockup|[Ww]atchdog|PC is at|LR is at|Backtrace|Call trace|Kernel|CPU: [0-9]|Comm:|Internal error|Tainted|\[</ {
       gsub(/[0-9A-Fa-f][0-9A-Fa-f]:[0-9A-Fa-f][0-9A-Fa-f]:[0-9A-Fa-f][0-9A-Fa-f]:[0-9A-Fa-f][0-9A-Fa-f]:[0-9A-Fa-f][0-9A-Fa-f]:[0-9A-Fa-f][0-9A-Fa-f]/, "xx:xx:xx:xx:xx:xx")
       gsub(/[0-9A-Fa-f][0-9A-Fa-f][:-][0-9A-Fa-f][0-9A-Fa-f][:-][0-9A-Fa-f][0-9A-Fa-f][:-][*][*][:-][*][*][:-][*][*]/, "xx:xx:xx:**:**:**")
       gsub(/id[VP][a-z]*=[0-9A-Fa-f]+/, "id=*")
@@ -5772,6 +5936,8 @@ DG_NODEV_START=${DG_NODEV_START:-1}
 DG_BOOT0F=${DG_BOOT0F:-$BK/dongle.boot0}
 DG_GONE2_MSG="동글이 보이지 않습니다. 다시 꽂거나, 동글 사용을 끄면 다음 시동부터 내비 Wi-Fi로 돌아갑니다."
 DG_NOBIND_MSG="동글이 꽂혀 있지만 쓸 수 없습니다. 동글 사용을 끄면 다음 시동부터 내비 Wi-Fi로 돌아갑니다."
+# 1.8.2 D2-2: 이번 부팅에 올린 드라이버와 칩이 다른 지원 동글을 꽂음(dg_chip_tick)
+DG_CHIPSWAP_MSG="다른 종류의 동글로 바꿨습니다. 재부팅하면 이 동글로 시작합니다."
 DG_BCMUP_MSG="내비 Wi-Fi가 먼저 켜져 이번에는 동글을 쓰지 않았습니다. 다음 시동 때 다시 시도합니다."
 # 1.8.1 I-8(#594 모하비 HM22): bcmup인데 내비 Wi-Fi로도 우리 핫스팟이 뜨지 않은 차(상태 화면 판정 dg_verdict만 씀).
 # 예전에는 판정이 apoff("3분 후 재부팅")로 떨어져 차주가 재부팅만 되풀이했다. 재부팅을 권하지 않고 제보를 부탁한다
@@ -5804,7 +5970,7 @@ dg_hang_block() {
   rm -f $DG_BLOCK; log "동글: 예전 막힘 기록(${_dghb3:-?})을 지움 — 이제 그 부팅만의 실패로 보고 다시 시도함"
   return 1
 }
-# 부팅 기록 한 줄($BK/dongle.boot0, 최근 40줄): 부팅 번호, uptime, 때, 순정 bcmdhd·우리 88x2bu 있음, wlan0, 속성,
+# 부팅 기록 한 줄($BK/dongle.boot0, 최근 40줄): 부팅 번호, uptime, 때, 순정 bcmdhd·우리 동글 드라이버 있음(칸 이름은 예전대로 88x2bu=, 1.8.2부터 그 부팅에 고른 8851bu도), wlan0, 속성,
 #   (올리기 직전 pre-ins 줄에만) 순정 저장값 셋·드라이버 상태·순정 HAL insmod 줄 수와 끝 시각. 동글을 켠 차에서만 쓴다
 dg_boot0() {
   dg_wifi_want || return 0
@@ -5920,6 +6086,32 @@ dg_plug_tick() {
   esac
   return 0
 }
+# 1.8.2 D2-2: 30초 점검: 꽂힌 지원 동글의 칩이 이번 부팅에 올린 드라이버와 다르면(예: 88x2bu를 올린 뒤 AX900MINI를 꽂음)
+# 그 동글은 이번 부팅에 붙지 않는다. 다른 드라이버를 같은 부팅에 올리지 않고 칩을 기록해 chipswap으로 끝낸다(재부팅하면 그 동글로 시작).
+# 리뷰 중간 1: 장치가 붙지 않은 옛 드라이버는 내리고(rmmod-nodev, dg_to_builtin과 같은 길) AOA 가드를 풀어 유선 프로젝션은 쓰게 한다.
+# 내장 Wi-Fi는 켜지 않는다(이 부팅 표시 그대로, 재부팅 안내). 리뷰 낮음 6: 상태를 먼저 쓴 뒤 시도 기록을 지운다(뽑기 감시가 다시 만들지 않게)
+dg_chip_tick() {
+  case "$DG_ST" in up|ok) ;; *) return 0 ;; esac
+  dg_seen && return 0
+  dg_usb; [ "$DG_USB" = ok ] && [ -n "$DG_USBDEV" ] || return 0
+  dg_chip_save || return 0
+  [ "$_dgcs" = "$DG_MOD" ] && return 0
+  DG_ST=chipswap; dg_state chipswap "$DG_G"; dg_bst chipswap; dg_up_s; dg_tl chipswap $_dgu
+  stop_ours; rm -f $DG_TRY; $BB sync
+  log "동글: 꽂힌 동글은 이번 부팅에 올린 드라이버($DG_MOD)와 칩이 달라 붙지 않음 — 칩을 기록함, 재부팅하면 그 동글로 시작"
+  if dg_present && ! dg_seen; then
+    dg_step rmmod-nodev
+    _dgrm=$RMMOD_SYS; [ -x "$_dgrm" ] || _dgrm="$BB rmmod"
+    ( $_dgrm $DG_MOD ) </dev/null >/dev/null 2>&1 &
+    _dgw=0
+    while dg_present && [ $_dgw -lt ${DG_RMWAIT:-10} ]; do sleep 1 & wait $!; _dgw=$((_dgw + 1)); done
+    if dg_present; then dg_step "rmmod-nodev rc=fail"; log "동글: 장치 없는 동글 드라이버를 내리지 못함(그대로 두고 가드도 둠, 재부팅하면 내려감)"
+    else dg_step "rmmod-nodev rc=0"; fi
+  fi
+  # 드라이버가 남아 있으면 가드를 풀지 않는다(dg_to_builtin과 같게: 붙을 수 있는 드라이버가 있는 동안 순정 usbfs 리셋이 닿지 않게)
+  dg_present || dg_guard_release
+  return 0
+}
 # 30초 점검: 꽂힌 동글이 허용 3종인지(부팅 때 동글이 없었던 길). 목록 밖이면 우리 AP를 띄우지 않음(notours)
 dg_ident_tick() {
   case "$DG_ST" in up|ok) ;; *) return 0 ;; esac
@@ -5943,13 +6135,15 @@ dg_start() {
   # 시험판 5: 동글을 끈 차는 속성이 1로 남아 있을 때만 0으로(한 번도 안 쓴 차는 아무것도 쓰지 않음)
   [ -f $DG_ON ] || { dg_guard_release; dg_kprop 0; return 0; }
   DG_RUN=1
+  # 1.8.2: 이번 부팅에 이미 고른 드라이버 이름이 있으면 그것으로(서비스 다시 시작), 없으면 기본(아래 dg_mod_pick이 고름)
+  dg_mod_restore || dg_mod_set 88x2bu
   # 리뷰 중간 3: 이번 부팅에 이미 그 부팅만의 실패로 끝났으면(서비스 다시 시작) 그 결과를 그대로 되살린다(동글 AP를 다시 띄우지 않음)
   _dgb1=; _dgb2=; [ -f $BK/dongle.bst ] && read _dgb1 _dgb2 < $BK/dongle.bst 2>/dev/null
   if [ -n "$BID" ] && [ "$_dgb1" = "$BID" ]; then
     case "$_dgb2" in
-      noap|nodevstuck|nobind|notours|bcmup|failboot|plugto|plugoff|plugoffnw|bcmlate|reupmax)
+      noap|nodevstuck|nobind|chipswap|notours|bcmup|failboot|plugto|plugoff|plugoffnw|bcmlate|reupmax)
         DG_ST=$_dgb2; dg_state $_dgb2 "$DG_G"
-        case "$_dgb2" in noap|nodevstuck|nobind|notours|reupmax|bcmlate) ;; *) dg_kprop 0 ;; esac
+        case "$_dgb2" in noap|nodevstuck|nobind|chipswap|notours|reupmax|bcmlate) ;; *) dg_kprop 0 ;; esac
         # 리뷰 중간 3: 동글이 wlan0을 잡지 않은 결과(내비 Wi-Fi로 감)·목록 밖이면 가드를 남기지 않는다
         case "$_dgb2" in noap|nodevstuck|nobind|reupmax|bcmlate) ;; *) dg_guard_release ;; esac
         log "동글: 이번 부팅은 이미 '$_dgb2'로 끝남(서비스 다시 시작) — 그대로 둠"; return 0 ;;
@@ -5996,7 +6190,8 @@ dg_start() {
   # 1.8.1 I-7(#609 NX4·#612 DL3HEV22): 남의 패키지가 우리와 같은 이름의 드라이버(88x2bu)를 이미 올린 차는 예전에 아래 dg_present에서
   # other로 끝나 "다른 동글 패키지" 안내가 나오지 않았다(차주는 부품 없음만 봄). 다른 패키지 감지를 먼저 본다
   if dg_otherpkg; then dg_guard_release; DG_ST=otherpkg; dg_state otherpkg "$DG_OTHER"; log "동글: 다른 동글 패키지·드라이버($DG_OTHER)가 있어 쓰지 않음"; return 0; fi
-  if dg_present; then dg_guard_release; DG_ST=other; dg_state other; log "동글 드라이버: $DG_MOD가 이미 목록에 있음(우리가 올린 것 아님), 건드리지 않음"; return 0; fi
+  # 1.8.2: 우리 두 이름(88x2bu·8851bu) 가운데 하나라도 이미 있으면 같은 처리
+  if dg_present_any; then dg_guard_release; DG_ST=other; dg_state other; log "동글 드라이버: $DG_OTHER가 이미 목록에 있음(우리가 올린 것 아님), 건드리지 않음"; return 0; fi
   # DG-3: 허용한 동글이 꽂혀 있을 때만 올린다(없으면 올리지 않음, 동글을 꽂고 재부팅)
   dg_usb
   # 시험판 5: 부팅 때 동글이 없어도 동글 길을 탄다(드라이버를 먼저 올리고 "지금 동글을 꽂으세요", 허용 확인은 꽂은 뒤 dg_ident_tick)
@@ -6013,6 +6208,8 @@ dg_start() {
   # 배포판: 지난 부팅의 "지원 동글 아님" 기록으로 미리 막지 않는다(다른 동글로 바꿨을 수 있음). 그 부팅만의 결과라
   # 이번 부팅에 붙은 뒤 다시 판단한다(dg_oui_gate). 동글을 쓰는 부팅은 내장 Wi-Fi 드라이버가 처음부터 없어 미리 막아도 얻는 것이 없다
   if ! dg_pick; then dg_guard_release; DG_ST=$DG_WHY; dg_state $DG_WHY; log "동글 드라이버: 올리지 않음($DG_WHY)"; return 0; fi
+  # 1.8.2 D2-2: 동글 칩에 맞는 드라이버 이름(꽂힌 동글 → 마지막으로 본 칩 → 88x2bu)
+  dg_mod_pick
   _dgk=$DG_DRV/$DG_G/$DG_MOD.ko
   [ -s $_dgk ] || { dg_guard_release; DG_ST=nodrv; dg_state nodrv "$DG_G"; log "동글 드라이버: 이 칩용 파일이 패키지에 없음($DG_G)"; return 0; }
   [ -n "$BID" ] || { dg_guard_release; DG_ST=nowrite; dg_state nowrite "$DG_G"; log "동글 드라이버: 부팅 id를 못 읽어 올리지 않음"; return 0; }
@@ -6046,9 +6243,10 @@ dg_start() {
   # 시험판 4(설계 변경, dongle.md 4-24): 순정 Wi-Fi 저장값을 꺼 두어(dg_wifi_sync) bcmdhd가 없으면 기본 길(clean):
   #   부팅 DG_BOOTWAIT초 뒤(순정 AP 복구 40~46초가 지난 뒤)·순정 Wi-Fi 조용함을 기다린 뒤 rmmod 없이 insmod.
   # 시험판 5부터: bcmdhd가 있으면(또는 기다리는 동안 올라오면) 이번 부팅은 내장으로(설정은 그대로). 1.8.0 정식(P1): 예비 길 코드는 지웠다
-  if ! dg_bcm_absent; then
+  if ! dg_bcm_clear; then
     dg_guard_release; dg_to_builtin bcmup "부팅 때 순정 Wi-Fi 드라이버(bcmdhd)가 이미 있음"; return 0
   fi
+  dg_bcm_absent || log "동글: 순정 Wi-Fi 드라이버(bcmdhd)가 있지만 Wi-Fi 부품이 없는 차라(module_version 3 기록) 동글 길을 계속함"
   _dgway=clean
   # 베타 3(B3-1): 조건이 모두 맞으면 기다리지 않고 바로 올린다(아래 기다림을 건너뜀)
   DG_FASTWAY=
@@ -6061,7 +6259,7 @@ dg_start() {
     _dgsr=$?
     if [ $_dgsr = 2 ]; then dg_guard_release; DG_ST=; rm -f $W/dongle.state; dg_kprop 0; log "동글: 기다리는 동안 동글 사용이 꺼져 그만둠(아무것도 바꾸지 않음, 이번 부팅은 내비 Wi-Fi)"; return 0; fi
     if [ $_dgsr = 1 ]; then dg_guard_release; DG_ST=builtinbusy; dg_state builtinbusy "$DG_G"; log "동글: 순정 Wi-Fi가 끝내 조용해지지 않아 이번 부팅은 동글을 쓰지 않음(아무것도 바꾸지 않음)"; return 0; fi
-    if ! dg_bcm_absent; then dg_guard_release; dg_to_builtin bcmup "기다리는 동안 순정 Wi-Fi 드라이버(bcmdhd)가 올라옴"; return 0; fi
+    if ! dg_bcm_clear; then dg_guard_release; dg_to_builtin bcmup "기다리는 동안 순정 Wi-Fi 드라이버(bcmdhd)가 올라옴"; return 0; fi
   fi
   dg_stage pre-rm
   _dgstk=$(dg_stock_line); log "동글: 올리기 전 순정 상태 $_dgstk, 길 $_dgway"
@@ -6072,6 +6270,14 @@ dg_start() {
   if [ "$_dgr" != "$_dgl" ]; then
     rm -f $DG_TRY $DG_TRY.tmp; dg_guard_release
     DG_ST=nowrite; dg_state nowrite "$DG_G"; log "동글 드라이버: 시도 기록을 남기지 못해 올리지 않음"; return 0
+  fi
+  # 1.8.2: 이번 부팅에 올릴 드라이버 이름도 남긴다(같은 부팅에 서비스가 다시 시작해도 같은 이름으로 결과를 보게).
+  # 남기지 못하면 시도 기록을 지우고 올리지 않는다(아무것도 바꾸지 않았으므로 이번 부팅은 그대로)
+  echo "$BID $DG_MOD" 2>/dev/null > $DG_MODSELF.tmp && $BB mv -f $DG_MODSELF.tmp $DG_MODSELF 2>/dev/null
+  _dgms=; [ -f $DG_MODSELF ] && _dgms=$(cat $DG_MODSELF 2>/dev/null)
+  if [ "$_dgms" != "$BID $DG_MOD" ]; then
+    rm -f $DG_MODSELF.tmp $DG_TRY; $BB sync; dg_guard_release
+    DG_ST=nowrite; dg_state nowrite "$DG_G"; log "동글 드라이버: 드라이버 이름 기록을 남기지 못해 올리지 않음"; return 0
   fi
   # 시험판 4: 단계 기록 시작(1초 기록·dmesg 사본, sync). 위험한 일 앞에 표시 줄을 먼저 쓴다
   dg_step_begin; dg_step "stock $_dgstk path=$_dgway"
@@ -6091,7 +6297,7 @@ dg_start() {
   fi
   # 기본 길: 올리기 바로 전에 bcmdhd가 없는지 한 번 더 보고(있으면 아무것도 바꾸지 않고 그만둠), 이 부팅 표시를 남긴다.
   # 표시가 있으면 동글 길이 실패해도 이 부팅에 내장 Wi-Fi를 켜지 않는다(88x2bu가 wlan0을 잡은 채 순정 HAL이 bcmdhd를 같은 이름으로 올리지 않게, 재부팅 안내)
-  if ! dg_bcm_absent; then
+  if ! dg_bcm_clear; then
     dg_step ins-skip-bcm; dg_guard_release; dg_to_builtin bcmup "올리기 바로 전에 순정 Wi-Fi 드라이버(bcmdhd)가 올라옴"; return 0
   fi
   echo "${BID:-none} clean" 2>/dev/null > $DG_RMF.tmp && $BB mv -f $DG_RMF.tmp $DG_RMF 2>/dev/null
@@ -6105,7 +6311,7 @@ dg_start() {
   dg_up_s; echo "${BID:-none} $_dgu" 2>/dev/null > $W/dgins.start
   dg_tl ins $_dgu
   if [ "$DG_FASTWAY" = 1 ]; then echo "${BID:-none}" 2>/dev/null > $BK/dongle.fastb; $BB sync; fi
-  log "동글 드라이버를 올림($DG_G, 이름 $DG_IFNAME)"
+  log "동글 드라이버를 올림($DG_G, $DG_MOD, 이름 $DG_IFNAME)"
   dg_stage insmod; dg_step "ins-start dongle=$_dgiu"
   # insmod는 뒤에서 돌린다(커널 안에서 멈추면 서비스까지 멈추지 않게). 결과 "<boot_id> <돌려준 값> <묶음>"은 tmp→mv로 쓴다
   # 시험판 4: 8차(2h)와 같은 인자(두 번째 이름 kpp%d — 드라이버가 둘째 장치를 만들 때 wlan 이름과 겹치지 않게)
@@ -6142,7 +6348,7 @@ dg_fast_ok() {
   dg_fast_n; [ $_dgfn -lt $DG_FAST_MAXFAIL ] || { DG_FASTWHY="바로 올리기가 ${_dgfn}번 이어서 실패"; return 1; }
   [ "$(getprop $DG_KPROP 2>/dev/null)" = 1 ] || { DG_FASTWHY="동글 부팅 속성 없음"; return 1; }
   [ "$DG_WZ_OK" = 1 ] || { DG_FASTWHY="서비스 시작 때 순정 Wi-Fi 저장값이 0이 아니었음"; return 1; }
-  dg_bcm_absent || { DG_FASTWHY="순정 Wi-Fi 드라이버 있음"; return 1; }
+  dg_bcm_clear || { DG_FASTWHY="순정 Wi-Fi 드라이버 있음"; return 1; }
   _dgfd=$(getprop wlan.driver.status 2>/dev/null)
   # 리뷰 낮음 1: 순정 HAL이 내린 뒤(unloading·unloaded)나 값이 없을 때만(허용 목록)
   case "$_dgfd" in unloading|unloaded|'') ;; *) DG_FASTWHY="순정 Wi-Fi 드라이버 상태 $_dgfd"; return 1 ;; esac
@@ -6187,6 +6393,13 @@ dg_bcmlate_check() {
   case "$DG_ST" in wait|up|ok) ;; *) return 0 ;; esac
   dg_rm_now || return 0
   $BB grep -q "^$DG_BUILTIN_MOD " ${PROC:-/proc}/modules 2>/dev/null || return 0
+  # 1.8.2 F-3: 부품 없는 차의 bcmdhd는 장치를 만들지 못하므로 우리 AP를 멈추지 않는다(부팅마다 한 번 기록).
+  # 리뷰 중간 1: wlan0이 없거나 동글 USB 아래의 것(우리 드라이버)일 때만. 다른 wlan0이 있으면(기록이 틀려 내장 칩이 만든 것) 예전대로 멈춘다
+  if dg_bcm_harmless && dg_wlan_ours_or_none; then
+    _dgbh=; [ -f $W/dg.bcmharm ] && read _dgbh < $W/dg.bcmharm 2>/dev/null
+    [ "$_dgbh" = "${BID:-none}" ] || { echo "${BID:-none}" 2>/dev/null > $W/dg.bcmharm; log "동글: 순정 Wi-Fi 드라이버(bcmdhd)가 올라왔지만 Wi-Fi 부품이 없는 차라 우리 AP를 그대로 둠"; }
+    return 0
+  fi
   # 리뷰 중간 4: 지금 카플레이가 연결돼 있으면 끊지 않고 기록만 한다(다음 점검에 다시 봄: 연결이 끝나면 그때 멈춤)
   if [ "$(cat $CPN 2>/dev/null)" -gt 0 ] 2>/dev/null; then
     [ -f $W/dg.bcmlate.wait ] || { : > $W/dg.bcmlate.wait; log "동글: 순정 Wi-Fi 드라이버가 뒤늦게 올라왔지만 카플레이가 연결돼 있어 끊지 않음(연결이 끝나면 멈춤)"; }
@@ -6542,6 +6755,7 @@ dg_tick() {
   dg_bcmlate_check
   dg_oui_tick
   dg_ident_tick
+  dg_chip_tick
   dg_plug_tick
   dg_guard_tick
   dg_pull_tick
@@ -6623,12 +6837,13 @@ dg_prop() {
   if [ "$(getprop $DG_PROP 2>/dev/null)" = "$1" ]; then log "동글 차 속성 $DG_PROP=$1"; return 0; fi
   log "동글 차 속성 $DG_PROP=$1을 쓰지 못함"; return 1
 }
-# 동글이 실제로 보이는가: USB 장치의 인터페이스가 우리 동글 드라이버(이름에 88x2bu, 소스의 등록 이름 rtl88x2bu)에 붙어 있음
+# 동글이 실제로 보이는가: USB 장치의 인터페이스가 우리 동글 드라이버(이름에 88x2bu·8851bu, 소스의 등록 이름 rtl88x2bu·rtl8851bu)에 붙어 있음
 dg_seen() {
   for _dgi in $USB_SYS/*:*; do
     [ -d "$_dgi" ] || continue
     us_drv $_dgi/driver
-    case "$_ud" in *88x2bu*) return 0 ;; esac
+    # 1.8.2: 8851bu(등록 이름 rtl8851bu)도 우리 동글 드라이버
+    case "$_ud" in *88x2bu*|*8851bu*) return 0 ;; esac
   done
   return 1
 }
@@ -6753,12 +6968,13 @@ dg_kv() {
     noap) _dgl=2; _dgm=$DG_NOAP_MSG; dg_lateap_now && _dgm=$DG_LATEAP_MSG ;;
     nodevstuck) _dgl=2; _dgm=$DG_NODEVSTUCK_MSG ;;
     nobind) _dgl=2; _dgm=$DG_NOBIND_MSG ;;
+    chipswap) _dgl=1; _dgm=$DG_CHIPSWAP_MSG ;;
     reupmax) _dgl=2; _dgm=$DG_REUPMAX_MSG ;;
     *) _dgl=0; _dgm= ;;
   esac
   # 5차 결과 반영: 이 부팅에 순정 드라이버를 내렸는데 동글 길을 쓰지 않게 됐으면(막힘·끄기·내리다 멈춤) 빨강으로 재부팅 안내
   # 시험판 5: 제 문구(빠져나갈 길 포함)가 있는 상태는 덮지 않는다
-  case "$_dgs" in wait|up|ok|noap|nodevstuck|nobind|notours|reupmax|bcmlate) ;; *) dg_rm_now && { _dgl=2; _dgm=$(dg_reboot_msg); } ;; esac
+  case "$_dgs" in wait|up|ok|noap|nodevstuck|nobind|chipswap|notours|reupmax|bcmlate) ;; *) dg_rm_now && { _dgl=2; _dgm=$(dg_reboot_msg); } ;; esac
   # 동글을 쓰는 동안 늘 보일 안내(dongle_note, 앱이 고정 줄로 보임): 뽑기 전에 끄고 재부팅
   _dgn=; case "$_dgs" in wait|up|ok) _dgn=$DG_INUSE_NOTE ;; esac
   # 베타 3(B3-2): 아직 한 번도 붙지 않은 꽂기 기다림이면 유선 프로젝션이 막힌다는 안내
@@ -6864,7 +7080,7 @@ main() {
   # 리뷰 낮음 8: 무선 모드·softap.conf를 기다리는 차도 설치 표시(a_install)와 바뀜(A)을 받게, 부팅이 끝난 뒤 바로 시작 처리(뒤의 같은 줄은 확인만 함)
   debug_auto start
   # 시험판 5: 동글 길이 아닌 결과(설치한 부팅·다른 패키지·칩 없음 등)면 속성을 0으로(1로 남아 있을 때만)
-  case "$DG_ST" in bootwait|wait|up|ok|noap|nodevstuck|nobind|notours|reupmax) ;; *) dg_kprop 0 ;; esac
+  case "$DG_ST" in bootwait|wait|up|ok|noap|nodevstuck|nobind|chipswap|notours|reupmax) ;; *) dg_kprop 0 ;; esac
   # 시계가 맞춰진 뒤의 시각으로 다시 잡는다(경과 시간)
   PSTART=$(date +%s); PUSTART=$(prog_up)
   # 설치 진행 기록: 설정이 끝난 차는 "확인 중", 아니면 시작(5%). 끝난 차도 핫스팟이 켜지면 "준비됨"으로 바꾼다.
@@ -7031,6 +7247,7 @@ main() {
     aa_sig
     fw_aa_sync
     pf_mark; wifi_events; pf_lap TW; aa_events; pf_lap TA; cp_watch
+    p3_tick
     hint_tick
     # 베타 3(B3-4): 상태 화면을 연 동안(감시자가 살아 있음)은 30초마다 한 번 상태 파일을 새로 씀(판정이 바뀐 것을 잡게)
     st_alive $W/watch.pid --watch && st_push

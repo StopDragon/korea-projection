@@ -146,6 +146,13 @@ logs() {
   echo; echo "== 연결·차량 데이터 로그 (카플레이·계기판 길안내·차량 속도·기어·전화·음악, logcat, 마지막 3000줄)"
   echo "같은 내용이 연달아 나오면 한 줄로 줄이고 앞에 [xN](N번 반복)을 붙였습니다. 위치(좌표·교차로·목적지 이름)는 [가림: 위치]로 바꿨습니다."
   cplog
+  # 1.8.2 P-3(freeze.md 9-2): 멈춘 순간 기록. 무선 모드가 남긴 "P-3" 숫자 줄과 패키지가 덧붙인 커널 Wi-Fi 줄(hotspot.sh p3_tick)의
+  # 마지막 10번 덤프(덤프 표시 줄 "P-3 dump" 기준, 많아야 1500줄). 3-log 칸 순서 검사에 걸리지 않게 맨 끝에 둔다
+  echo; echo "== 멈춘 순간 기록(P-3, 숫자만, 마지막 10번)"
+  if [ -s ${P3F:-$W/p3.log} ] || [ -s ${P3F:-$W/p3.log}.1 ]; then
+    $BB cat ${P3F:-$W/p3.log}.1 ${P3F:-$W/p3.log} 2>/dev/null | $BB awk '{ n++; l[n] = $0 } index($0, "P-3 dump") > 0 { m++; d[m] = n }
+      END { s = (m > 10 ? d[m - 9] : 1); for (i = s; i <= n; i++) print l[i] }' | lastmask 1500
+  else echo "(없음)"; fi
 }
 # 1.7.0: 디버그 로그(cp.log, 차주가 켰을 때만)는 운행 기록이라 공개 이슈에 붙는 3-log.txt에 넣지 않는다(CLAUDE.md 5장,
 # 리뷰 H1). USB에 따로 4-debug-private.txt로 둔다(베타 3부터 제보 폴더, 동글 허용 판단 정보만 $PDIR/5-dongle-private.txt). 마지막 8000줄만 먼저 자른 뒤
@@ -234,26 +241,10 @@ wifilog() {
 }
 
 # 1.7.2(P-8·P-12): 연결 진단 줄. 숫자·짧은 영문 값만 넣는다(SSID·비밀번호·폰 이름·MAC·IP 없음).
-# logcat은 한 번만 읽어(-d) 순정 WifiService의 "Last mode:"·"[Feature]" 줄(마지막 것, 영문·괄호만 남김)과 계기판 곡 제목 확인
-# 줄의 개수만 센다(줄 내용은 넣지 않는다). 부팅 로그는 버퍼가 짧아 대개 남지 않는다("버퍼에 없음").
+# 1.8.2 P-4(freeze.md 8-3-1): 순정 WifiService "Last mode"·"[Feature]"와 계기판 곡 제목 줄 수는 뺐다(1.8.x 제보 60개 모두 "버퍼에 없음"이고
+# 곡 정보 문제는 1.7.1에서 고침). 이 칸은 서비스 시작 시각·AA 설정값·부품·칩 기록만 남긴다
 diag() {
   echo "## 연결 진단 (숫자·짧은 값만)"
-  lcd | $BB awk '
-    function clean(s) { gsub(/[^A-Za-z0-9 (),.\/-]/, "", s); return substr(s, 1, 120) }
-    / [VDIWEF]\/WifiService *\(/ && index($0, "Last mode: ") > 0 { lm = clean(substr($0, index($0, "Last mode: ") + 11)) }
-    / [VDIWEF]\/WifiService *\(/ && index($0, "[Feature] ") > 0 { ft = clean(substr($0, index($0, "[Feature] ") + 10)) }
-    index($0, "getOpState::mode = DIPO") > 0 { c1++ }
-    index($0, "updateClusterInfo::mode = DIPO") > 0 { c2++ }
-    index($0, "updateClusterWithArtistInfo") > 0 { c3++ }
-    index($0, "updateFilename") > 0 { c4++ }
-    index($0, "PIO / OPIO model doesn") > 0 { c5++ }
-    index($0, "Cluster New Protocol") > 0 { c6++ }
-    index($0, "Ignore invalid TP Mode") > 0 { c7++ }
-    END {
-      print "- 순정 부팅 AP 복구(WifiService Last mode): " (lm == "" ? "버퍼에 없음" : lm)
-      print "- 순정 Wi-Fi 기능 판정(WifiService [Feature]): " (ft == "" ? "버퍼에 없음" : ft)
-      print "- 계기판 곡 제목 확인 줄 수(logcat): getOpState DIPO " c1 + 0 ", updateClusterInfo DIPO " c2 + 0 ", updateClusterWithArtistInfo " c3 + 0 ", updateFilename " c4 + 0 ", PIO/OPIO TP 안 보냄 " c5 + 0 ", Cluster New Protocol " c6 + 0 ", invalid TP Mode " c7 + 0
-    }'
   _ss=; _su=
   [ -f $W/svc.start ] && read _ss _su < $W/svc.start
   if [ -n "$_ss" ] && [ "$_ss" = "$(cat ${BOOT_ID:-/proc/sys/kernel/random/boot_id} 2>/dev/null)" ]; then
@@ -294,12 +285,8 @@ diag() {
   # 1.7.3(리뷰 L-5): 부품 없음·깨우기 횟수·순정 module_version 기록·wlan0이 안 생긴 부팅 수(숫자만)
   echo "- Wi-Fi 부품 없음 기록(wifi.nopart): $(yn [ -f $BK/wifi.nopart ]), 칩 깨우기 횟수(wifi.wake): $(set -- $(cat $BK/wifi.wake 2>/dev/null); echo ${1:-0})/$WAKE_BOOTS, 순정 module_version 기록: $(cat $BK/wifi.modver 2>/dev/null || echo 없음), wlan0 안 생긴 부팅 수: $(set -- $(cat $BK/nowlan.boots 2>/dev/null); echo ${1:-0})"
   echo "- Wi-Fi 칩 없음 기록(wifi.nochip): $(yn [ -f $BK/wifi.nochip ]), 다시 확인함(nochip.rechk): $(yn [ -f $BK/nochip.rechk ]), ${_nr:-판정 근거: 기록 없음}"
-  # 1.7.4(묶음 C 리뷰 중간 2): 1.7.2 이하에서 바로 올린 칩 실패 상태인가(화면의 "옛 판에서 바로 올린 차" 줄과 같은 조건)
-  echo "- 옛 판(1.7.2 이하) Wi-Fi 기록이 남음: $(if kp_legacy_nochip; then echo 예; else echo 아니요; fi)"
-  # 1.7.4(Q-3): 부품 없음(module_version 3)·칩 실패로 끝난 차는 1.8.0 조사용으로 한 줄 남긴다(상태 화면 문구는 1.7.3 그대로).
-  # 리뷰 반영: 공개 이슈에 올라가는 파일이라 아직 없는 기능을 약속하는 말("동글 대상")은 쓰지 않는다. 해당 없는 차는 줄을 쓰지 않음
-  if [ -f $BK/wifi.nopart ]; then echo "- 참고(1.8.0 조사용): 내장 Wi-Fi를 쓸 수 없는 차로 판정됨(Wi-Fi 부품 없음)"
-  elif [ -f $BK/wifi.nochip ]; then echo "- 참고(1.8.0 조사용): 내장 Wi-Fi를 쓸 수 없는 차로 판정됨(Wi-Fi 칩이 켜지지 않음)"; fi
+  # 1.8.2 P-4: "옛 판(1.7.2 이하) Wi-Fi 기록" 줄(1.8.x 60개 모두 아니요)과 "참고(1.8.0 조사용)" 줄(바로 위 부품·칩 줄과 같은 뜻)은 뺐다.
+  # 옛 판 판정 함수(kp_legacy_nochip)는 상태 화면이 그대로 쓴다
 }
 
 # 1.7.4(Q-2): 1.8.0 USB Wi-Fi 동글 준비 정보. 읽기만 한다(내비에 아무것도 쓰지 않음). 차마다 커널·모듈 조건이 달라
@@ -450,6 +437,8 @@ dn_link_name() {
 dn_id_note() {
   case "$1:$2" in
     0[bB][dD][aA]:[bB]812|0[bB][dD][aA]:[bB]82[cC]|0[bB][dD][aA]:[bB]81[aA]|2357:012[dD]|2357:0138|2357:012[eE]) echo " (RTL88x2BU 드라이버 표에 있는 ID)" ;;
+    # 1.8.2 D2-2: RTL8851BU 드라이버 장치 표에 있는 ID(원 소스와 리눅스 본가 rtw89 표)
+    0[bB][dD][aA]:[bB]831|0[bB][dD][aA]:[bB]851|3625:010[bB]|7392:[eE]611) echo " (RTL8851BU 드라이버 표에 있는 ID)" ;;
     0[bB][dD][aA]:1[aA]2[bB]|0[bB][dD][aA]:[aA]192) echo " (가상 CD 모드의 동글일 수 있음)" ;;
   esac
 }
@@ -561,7 +550,7 @@ dg_model_report() {
   if [ ! -s $DG_MODELF ]; then echo "  - 없음"; return 0; fi
   _dgmcb=; read _dgmcb < ${BOOT_ID:-/proc/sys/kernel/random/boot_id} 2>/dev/null
   $BB awk -v cb="$_dgmcb" '
-    function mname(m) { return m == "A3000MINI" ? "ipTIME A3000MINI" : m == "NX-AC1300" ? "NEXI NX-AC1300" : m == "ArcherT3U" ? "TP-Link Archer T3U" : "목록 밖 동글" }
+    function mname(m) { return m == "A3000MINI" ? "ipTIME A3000MINI" : m == "NX-AC1300" ? "NEXI NX-AC1300" : m == "ArcherT3U" ? "TP-Link Archer T3U" : m == "ArcherT3UNano" ? "TP-Link Archer T3U Nano" : m == "AX900MINI" ? "ipTIME AX900MINI" : "목록 밖 동글" }
     # 배포판(소유자 지시 11-23): 판단 결과만(지원 동글 예·아니요)
     function otext(o) { return (o == "ok" || o == "id" || o == "lax") ? "예" : o == "no" ? "아니요" : o == "unk" ? "확인 못 함" : "?" }
     function v(k,   i) { for (i = 3; i <= NF; i++) if (index($i, k "=") == 1) return substr($i, length(k) + 2); return "" }
@@ -953,15 +942,7 @@ perf_report() {
   _cpr=; { read -r _cpr < ${CPUPRESENT:-/sys/devices/system/cpu/present}; } 2>/dev/null
   case "$_cpr" in ''|*[!0-9,-]*) _cpr="읽지 못함" ;; esac
   echo "- 코어 수: $($BB awk '/^processor[ \t]*:/ { n++ } END { print (n ? n : "읽지 못함") }' ${CPUINFO:-/proc/cpuinfo} 2>/dev/null || echo 읽지 못함) (cpuinfo), 커널 코어 범위(present): $_cpr"
-  # PF-1: 우리 dnsmasq의 표준입력이 무엇인가(FIFO면 고친 방식, /dev/null이면 예전 방식: 쉬지 않고 돈다). 종류만 쓴다
-  _dk=없음
-  if our_dhcp_on; then
-    if [ -p $PROC/$_dp/fd/0 ]; then _dk="FIFO(고친 방식)"
-    elif [ -c $PROC/$_dp/fd/0 ]; then _dk="문자 장치(/dev/null 등, 예전 방식)"
-    elif [ -e $PROC/$_dp/fd/0 ]; then _dk="그 밖"
-    else _dk="읽지 못함"; fi
-  fi
-  echo "- 우리 dnsmasq의 표준입력: $_dk"
+  # 1.8.2 P-4: 우리 dnsmasq 표준입력 줄(PF-1 확인용)은 뺐다. PF-1을 고친 뒤 1.8.x 제보 60개에서 예전 방식 0
   echo "- 디버그 로그: 켜기 파일 $(yn [ -f $W/debug ]), 기록 중 $(yn [ -f $W/log.pid ]) (기록 중이면 logcat → awk → uniq 프로세스 3개가 쉬지 않고 돕니다), 자동 켜짐: $(dbg_auto_state)"
   aa_stream_line
   # 베타 3(B3-3): 마지막으로 켠 이유와 시각(코드·숫자만). 자세한 8줄은 비공개 파일
@@ -1019,7 +1000,9 @@ perf_report() {
         for (i = 2; i <= NF; i++) { j = index($i, "="); if (j > 0) v[substr($i, 1, j - 1)] = substr($i, j + 1) }
         if (index($0, " cpu=") == 0 || index($0, " tick=") == 0) next
         # 서비스 시작 뒤 첫 줄에만 wn이 있다: 그 값으로 이 실행의 Wi-Fi 칸을 믿을지 정한다(wn이 없던 예전 기록은 그대로 셈)
-        if (v["wn"] != "-") wok = (v["wn"] == "16")
+        # 1.8.2 P-4: wn=0(시작 때 wlan0 없음: 동글 차)도 믿는다. 그 뒤 줄의 Wi-Fi 칸은 서비스가 칸 수를 줄마다 확인해 맞을 때만 숫자로 쓴다(H-1).
+        # 예전에는 이 실행 전체를 빼서 동글 차의 Wi-Fi 오류·버림이 늘 0이었다
+        if (v["wn"] != "-") wok = (v["wn"] == "16" || v["wn"] == "0")
         # 지난 줄과의 간격(초): 서비스 CPU를 시간으로 나눌 때 쓴다(서비스가 다시 시작했거나 간격이 이상하면 쓰지 않음)
         dt = 0; if (pu != "" && v["up"] != "-" && v["up"] - pu > 0 && v["up"] - pu < 300) dt = v["up"] - pu
         pu = (v["up"] == "-" ? "" : v["up"])
@@ -1033,11 +1016,7 @@ perf_report() {
   echo "- 핫스팟 설정(채널 쪽만): $($BB awk -F= '$1 == "channel" || $1 == "hw_mode" || $1 == "ieee80211n" || $1 == "ieee80211ac" || $1 == "ht_capab" || $1 == "wmm_enabled" || $1 == "beacon_int" || $1 == "dtim_period" { gsub(/[^][A-Za-z0-9+_-]/, "", $2); o = o (o == "" ? "" : ", ") $1 "=" $2 } END { print (o == "" ? "읽지 못함" : o) }' $CONF 2>/dev/null || echo 읽지 못함)"
   echo "- Wi-Fi 장치(wlan0) 부팅 뒤 누적: $($BB awk -v w="$WIF:" '{ i = index($0, w); if (i == 0) next; n = split(substr($0, i + length(w)), f, " "); if (n < 12) next
       print "받은 패킷 " f[2] "(오류 " f[3] "·버림 " f[4] "), 보낸 패킷 " f[10] "(오류 " f[11] "·버림 " f[12] ")"; ok = 1; exit } END { if (!ok) print "읽지 못함" }' $PROCNET/dev 2>/dev/null || echo 읽지 못함)"
-  # PF-5: 측정 기록의 Wi-Fi 칸이 차에서 비었다. 줄 꼴을 보려고 /proc/net/dev를 그대로 싣는다(장치 이름과 숫자뿐, 30줄까지)
-  echo "- 네트워크 장치 표(/proc/net/dev 그대로)"
-  echo '```'
-  $BB awk 'NR <= 30 { print } END { if (NR == 0) print "(읽지 못함)" }' $PROCNET/dev 2>/dev/null || echo "(읽지 못함)"
-  echo '```'
+  # 1.8.2 P-4: /proc/net/dev 원문 표(PF-5 확인용)는 뺐다. 칸 밀림은 정식 H-1에서 고쳤고 바로 위 wlan0 누적 줄과 겹친다
   echo "- 네트워크 부팅 뒤 누적: $($BB awk '$1 == "Udp:" || $1 == "Tcp:" { if (h[$1] == "") { h[$1] = $0; next }
         n = split(h[$1], nm, " "); for (i = 2; i <= n; i++) val[$1 nm[i]] = $i }
       END { if (val["Udp:InDatagrams"] == "") { print "읽지 못함"; exit }
@@ -1068,17 +1047,7 @@ perf_report() {
   $BB cat $APLOG.1 $APLOG 2>/dev/null | $BB grep "카플레이 소리: " | lastmask 30 | $BB awk '{ print } END { if (NR == 0) print "(없음)" }'
   echo '```'
 }
-# 1.7.4(O-5): 화면 해상도·밀도를 적는다(1.8.0 Launch 화면 배치를 정할 근거, 개인정보 없음).
-# dumpsys window displays의 첫 "init=1920x720 160dpi cur=… app=… rng=…" 줄에서 init·cur·app·dpi만 고른다(app = 순정 막대를 뺀 영역).
-# fb0 virtual_size는 버퍼 크기라 세로가 화면의 두 배일 수 있다. 읽기만 하고 아무것도 바꾸지 않는다.
-screen_info() {
-  _sd=$(dumpsys window displays 2>/dev/null | $BB awk '!d && /init=/ { d = 1
-    for (i = 1; i <= NF; i++) if ($i ~ /^(init|cur|app)=[0-9]+x[0-9]+$/ || $i ~ /^[0-9]+dpi$/) o = o (o == "" ? "" : " ") $i }
-    END { print o }' 2>/dev/null | dn_safe)
-  _sl=$(getprop ro.sf.lcd_density 2>/dev/null); case "$_sl" in ''|*[!0-9]*) _sl= ;; esac
-  _sf=$(dn_first $KSYS/class/graphics/fb0/virtual_size | dn_safe)
-  echo "- 화면: ${_sd:-읽지 못함}, 밀도 속성 ${_sl:-없음}, fb0 ${_sf:-없음}"
-}
+# 1.8.2 P-4: 화면 해상도 줄(O-5, 1.8.0 Launch 배치 근거)은 그 일이 끝나 뺐다
 report() {
   prod=$(getprop ro.build.product)
   # 베타 3(B3-6, 소유자 결정 11-23 "변조된 이라고 하자"): 변조 검사에 걸린 버전이면 맨 위 첫 줄에 크게 알린다
@@ -1116,7 +1085,6 @@ report() {
   echo "- 펌웨어 (NEMESIS os): $prod"
   echo "- targetdir (NEMESIS models): $(getprop ro.mobis.targetdir)"
   echo "- onebin: $(getprop ro.mobis.onebindir)"
-  screen_info
   # 베타 3(B3-8, 제보 분석 B2-7): 어느 빌드인지. 빌드 = 변조 검사 목록(bin/kp-files.md5)의 md5 앞 8자리(패키지 안에서 정해지는 값,
   # NEMESIS.data를 뺀 모든 파일이 바뀌면 바뀜). zip 해시는 zip 안에서 알 수 없어 쓰지 않는다
   echo "- 이 패키지 버전: $(pver $APP/NEMESIS.data) · 빌드 $(kp_build)"
@@ -1143,6 +1111,7 @@ report() {
   echo "- 예전 wireless.projection 흔적(백업 폴더만 남음): $(yn wp_trace)"
   if tbt_other; then echo "- 같은 기능의 다른 패키지·모드: **$TBT_OTHER** ($TBT_CONFLICT_MSG)"; else echo "- 같은 기능의 다른 패키지·모드: 없음"; fi
   echo "- HMG-API 무선 모드: 설치 $(mod_state) / 켜짐 $(mod_on_state) / 무선 카플레이 설정(bridge) $(bridge_state)"
+  echo "- 무선 모드 계기판·HUD 길안내 설정(tbt): $(tbt_state), 순정 내비 맞춤(tbt_fit): $(tbt_fit_state) (설정 파일에 꺼짐으로 적혀 있을 때만 off)"
   echo "- 무선 모드 판: 차 $(mod_ver) / 패키지 $MOD_VER"
   # 1.8.0 정식(P2): 우리가 설치·업데이트할 때 남긴 mod.json 기록과 지금이 같은가(기록만, 판정에는 쓰지 않음). 버전 숫자만
   mod_sig_note; _msd=없음; [ -f $BK/mod.sig ] && _msd=같음
@@ -1260,12 +1229,13 @@ report() {
   echo "- 지금 핫스팟 채널: $($BB awk -F= '$1 == "channel" { c = $2 } $1 == "hw_mode" { m = $2 } END { print (c == "" ? "알 수 없음" : c " (hw_mode=" m ")") }' $CONF 2>/dev/null || echo 알 수 없음) (설정 파일 값, 실제 채널은 아래 'AP 채널' 줄)"
   echo '```'
   [ -f $L ] && $BB cat $L.1 $L 2>/dev/null | $BB grep -E "Wi-Fi: |카플레이 연결 [0-9]|hostapd 시작|이 기록을 더 남기지 않음|$SVC_MARK" \
-    | $BB awk -v m="$SVC_MARK" -v r="$([ -f $L.1 ] && echo 1)" 'index($0, m) > 0 { n = 0; f = 1; next } { n++; l[n % 40] = $0 } END { if (!f) { if (r == 1 && n > 0) print "(이번 부팅 표시 줄이 기록 회전으로 밀려남: 마지막 줄들)"; else exit } s = n > 40 ? n - 39 : 1; for (i = s; i <= n; i++) print l[i % 40] }'
+    | $BB awk -v m="$SVC_MARK" -v r="$([ -f $L.1 ] && echo 1)" 'index($0, m) > 0 { n = 0; f = 1; next } { n++; l[n % 40] = $0 } END { if (!f) { if (r == 1 && n > 0) print "(이번 부팅 표시 줄이 기록 회전으로 밀려남: 마지막 줄들)"; else exit } s = n > 40 ? n - 39 : 1; for (i = s; i <= n; i++) print l[i % 40] }' | lastmask 40
   echo '```'
   echo
-  echo "## 서비스 로그 (ap.log 마지막 20줄)"
+  # 1.8.2 P-4(freeze.md 8-3-3·8-3-4 2번): 3-log에 ap.log 400줄이 있으므로 여기는 10줄로 줄이고, 3-log처럼 MAC·IP를 가린다(lastmask)
+  echo "## 서비스 로그 (ap.log 마지막 10줄)"
   echo '```'
-  [ -f $L ] && { $BB tail -n 20 $L 2>/dev/null || cat $L; }
+  [ -f $L ] && $BB cat $L 2>/dev/null | lastmask 10
   echo '```'
   echo
   # 1.7.4(B-15 가-2): 초까지(안내 파일·ap.log 줄과 순서를 맞춰 보게)
@@ -1279,8 +1249,8 @@ yesno() { if "$@" >/dev/null 2>&1; then echo yes; else echo no; fi; }
 # 1.8.0 변조 검사: 상태 화면 판정용(빠르게). 서비스가 남긴 결과가 bad이거나 목록 파일이 없으면 변조로 본다
 # 베타 3(B3-13, 메인 결정 11-23): 이 빌드가 실제로 쓰는 package-version 하나와 변조 검사 목록 줄 수. 승격 빌드 때 그 빌드 값으로 바꾼다
 # (stub가 NEMESIS.data·목록과 같은지 본다). 다르면 리포트에 "공식 버전 아님"(설치·동작은 막지 않음, 표시만)
-KP_OFFICIAL_VERS="1.8.1"
-KP_OFFICIAL_FILES=73
+KP_OFFICIAL_VERS="1.8.2"
+KP_OFFICIAL_FILES=75
 kp_official_line() {
   _kov=$(pver $APP/NEMESIS.data); _kof=$($BB awk 'END { print NR + 0 }' ${KPLIST:-$APP/bin/kp-files.md5} 2>/dev/null)
   case " $KP_OFFICIAL_VERS " in *" $_kov "*) [ "$_kof" = "$KP_OFFICIAL_FILES" ] && return 0 ;; esac
@@ -1389,6 +1359,10 @@ lp_state() {
 # bridge는 저장된 설정 값이라 Apply changes 전에는 실제 동작과 다를 수 있다.
 mod_on_state() { if [ -f $HMGMOD/mod.json ] && [ ! -f $HMGMOD/.disabled ]; then echo yes; else echo no; fi; }
 bridge_state() { if $BB grep -q '"bridge" *: *false' $HMGSET 2>/dev/null; then echo off; else echo on; fi; }
+# 1.8.2 P-tbt(triage2.md 9장, #62): 계기판·HUD 길안내 설정(tbt)과 순정 내비 맞춤(tbt_fit). 둘 다 무선 모드 기본값이 켜짐이라
+# 설정 파일에 false로 적혀 있을 때만 off(bridge와 같은 방식). "tbt"는 따옴표까지 보므로 "tbt_fit"과 섞이지 않는다
+tbt_state() { if $BB grep -q '"tbt" *: *false' $HMGSET 2>/dev/null; then echo off; else echo on; fi; }
+tbt_fit_state() { if $BB grep -q '"tbt_fit" *: *false' $HMGSET 2>/dev/null; then echo off; else echo on; fi; }
 # HMG-API가 부팅 때마다 남기는 "hook map: <상태> for …, hooks on|off" 줄 중 마지막 것 (log.log.1이 더 오래됨).
 # 출력: "on|off <상태>" (상태: none, mismatch, mapped, verified 등). 줄이 없으면 빈 값.
 # 이번 부팅의 줄을 놓치면 지난 부팅 기록일 수 있다(HMG-API 로그는 logcat에서 옮겨 적는다).
@@ -1511,14 +1485,19 @@ k_feat() { case "$K_FEATS" in *"feature:$1
 # 함께 보임, U-6), V_FIRST(G-4 "먼저 할 일", 없으면 빈 값), V_S1~3(U-9 차주용 요약 3줄: 설치·무선 Wi-Fi·폰 연결)
 # 베타 2 RS-15 리뷰: 서비스가 남긴 동글 상태가 쓰는 중(wait·up·ok)인가(busybox grep의 \| 대신 read로)
 # 시험판 4(리뷰 낮음 2): 동글 길을 기다리는 중(settle·replug)도 동글을 쓰는 중으로 본다(그동안 부품 없음 판정을 내지 않게)
-dg_state_inuse() { _dgu1=; [ -f $W/dongle.state ] && read _dgu1 _dgu2 < $W/dongle.state 2>/dev/null; case "$_dgu1" in wait|up|ok|bootwait|noap|nodevstuck|nobind|reupmax) return 0 ;; esac; return 1; }
+dg_state_inuse() { _dgu1=; [ -f $W/dongle.state ] && read _dgu1 _dgu2 < $W/dongle.state 2>/dev/null; case "$_dgu1" in wait|up|ok|bootwait|noap|nodevstuck|nobind|chipswap|reupmax) return 0 ;; esac; return 1; }
 # 시험판 5: 동글 길 판정. 동글 사용이 켜져 있고 동글 상태가 기다림·올리는 중·꽂기 전·동글 AP 띄우는 중이거나,
 # 이번 부팅 무선이 없는 동글 실패(noap·nodevstuck·목록 밖)면 0과 DGV_LV·DGV_MSG(상태 키 dongle_lv·dongle_msg와 같은 문구)
 DG_APUP_MSG="동글로 핫스팟을 띄우는 중입니다. 재부팅하지 마세요."
 dg_verdict() {
   # 리뷰 낮음 1: 꽂기 전에 동글 사용을 껐으면 다음 점검(30초)에 내비 Wi-Fi로 바뀌는 중이다(재부팅 안내를 내지 않음)
   # 베타 3(B3-4·B2-5, 제보 #498): 이번 부팅 설치가 실패했으면 동글 단계 문구("띄우는 중입니다" 등)보다 실패 판정을 먼저 보인다
-  [ "$K_PST" = fail ] && return 1
+  # 1.8.2 F-3(#642): Wi-Fi 부품이 없는 차(wifi.nopart)에서 동글을 켰고 설치 실패 이유가 칩 쪽(부품 없음·칩 안 켜짐 문구)이면 동글 판정을 먼저 본다.
+  # 그 차의 무선은 동글 길뿐이다. 리뷰 중간 2: 칩과 상관없는 실패(중간에 멈춤·지도·softap.conf·HMG-API 거절)는 예전처럼 실패가 먼저
+  if [ "$K_PST" = fail ]; then
+    [ -f $BK/wifi.nopart ] && [ -f $DG_ON ] || return 1
+    case "$K_PSTAGE" in "$NOPART_MSG"|"$NOCHIP_MSG") ;; *) return 1 ;; esac
+  fi
   if [ ! -f $DG_ON ]; then
     _dgvs=; [ -f $W/dongle.state ] && read _dgvs _dgvx < $W/dongle.state 2>/dev/null
     _dgv1=; [ -f $W/dongle.seen1 ] && read _dgv1 _dgvy < $W/dongle.seen1 2>/dev/null
@@ -1532,7 +1511,7 @@ dg_verdict() {
   fi
   _dgvs=; [ -f $W/dongle.state ] && read _dgvs _dgvx < $W/dongle.state 2>/dev/null
   case "$_dgvs" in
-    bootwait|wait|noap|nodevstuck|nobind|notours|reupmax) ;;
+    bootwait|wait|noap|nodevstuck|nobind|chipswap|notours|reupmax) ;;
     up|ok) [ "$K_OURAP" = no ] && [ "$_vconn" = no ] || return 1 ;;
     # 1.8.1 I-7·I-8: 다른 동글 패키지·드라이버(otherpkg·other), 내비 Wi-Fi가 먼저 켜짐(bcmup)인데 우리 핫스팟이 없고 연결도 없으면
     # 부품 없음(nopart)·핫스팟 꺼짐(apoff, "3분 후 재부팅")보다 동글 문구를 먼저 보인다. 핫스팟이 떠 있거나 연결 중이거나
@@ -1708,7 +1687,7 @@ kp_verdict() {
   # 근거 있는 끝(부품 없음 등)·차주가 끈 것(모드 끔 등)에는 붙이지 않는다
   if [ -z "$V_FIRST" ] && ! car_model_seen "$K_PROD" && [ "${K_PROD%%.*}" != BDPE ]; then
     _fd=$(fw_date "$K_PROD")
-    if [ -n "$_fd" ] && [ "$_fd" -lt 260902 ]; then
+    if [ -n "$_fd" ] && [ "$_fd" -lt $NAV_OK_FW ]; then
       # 리뷰 중간 1: G-4의 _g4를 이어 쓰지 않는다(그러면 모드를 끈 차 등에도 재설치를 권했다). 이 경우만 따로 고른다
       _k5=
       case "$V_CODE" in mapfail|nomap|failed|modhooksoff|apoff) _k5=1 ;; esac
@@ -1845,6 +1824,17 @@ status_kv() {
   echo "s1=$V_S1"
   echo "s2=$V_S2"
   echo "s3=$V_S3"
+  # 1.8.2(소유자 결정 11-29): 옛 내비 상시 경고. 설치·동작은 막지 않고, 상태 화면에 늘 노란 줄로 보인다(정상일 때도)
+  nav_old_kv
+}
+# 1.8.2: 내비 버전(펌웨어 끝 6자리 날짜)이 호환 버전(NAV_OK_FW)보다 낮은가. 판정은 K-5(내비 업데이트 먼저)와 같은 비교이고,
+# 날짜를 모르는 내비와 BDPE는 낮다고 보지 않는다(K-5와 같게). K-5도 같은 NAV_OK_FW를 쓴다(이 줄은 실행 전에 읽히므로 함수 안에서 쓸 수 있음). 문구는 패키지가 정해 상태 파일로 넘긴다(앱을 다시 빌드하지 않고 문구를 고칠 수 있게).
+# 동글 쪽 옛 내비 안내(dongle_oldnav)와 같은 줄이라 앱은 이 키가 있으면 이것 하나만 보인다
+NAV_OK_FW=260902
+NAV_OLD_MSG="내비 버전이 호환 버전($NAV_OK_FW)보다 낮습니다. 내비를 업데이트해 주세요."
+nav_old() { [ "${K_PROD%%.*}" != BDPE ] || return 1; _nof=$(fw_date "$K_PROD"); [ -n "$_nof" ] && [ "$_nof" -lt $NAV_OK_FW ]; }
+nav_old_kv() {
+  if nav_old; then echo "nav_old=yes"; echo "nav_old_msg=$NAV_OLD_MSG"; else echo "nav_old=no"; echo "nav_old_msg="; fi
 }
 R=$W/korea-projection-report.md
 G=$W/korea-projection-log.txt

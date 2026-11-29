@@ -498,8 +498,8 @@ public class StatusActivity extends Activity implements View.OnClickListener, Ru
             ft.setBackgroundColor(Ui.levelColor(fl));
             info.add(ft, Ui.P_KEEP, false);
         }
-        // 소유자 결정(11-18): 옛 내비 안내(노랑). 막지 않고 알리기만. 설치 진행 결과가 판정을 대신할 때는 보이지 않는다
-        String navOld = pv == null ? Ui.navOldNotice(r) : "";
+        // 소유자 결정(11-18): 옛 내비 안내(노랑). 막지 않고 알리기만. 1.8.2(11-29): 정상일 때·설치 진행 중에도 늘 보인다
+        String navOld = Ui.navOldNotice(r, pv == null);
         if (!navOld.isEmpty()) {
             TextView nt = Widgets.text(this, navOld, Widgets.T_SMALL, Ui.levelInk(1));
             nt.setBackgroundColor(Ui.levelColor(1));
