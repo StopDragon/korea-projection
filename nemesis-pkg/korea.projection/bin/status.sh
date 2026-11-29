@@ -613,7 +613,7 @@ dongle_info() {
   _dgo=; [ -f $DG_OUIF ] && read _dgo _dgox _dgoy < $DG_OUIF 2>/dev/null
   _dgnp=없음; if [ -f $W/dongle.noap ]; then _dgn1=; _dgn2=; _dgn3=; read _dgn1 _dgn2 _dgn3 < $W/dongle.noap 2>/dev/null; case "$_dgn2" in ''|*[!0-9]*) _dgn2=? ;; esac
     # 이유는 서비스가 정한 분류 낱말만 그대로 둔다(그 밖의 글자는 "모름")
-    case "$_dgn3" in "채널 149를 쓸 수 없음(나라 규칙)"|"40MHz 설정을 받지 않음"|"드라이버가 AP 모드를 받지 않음"|"인터페이스를 시작하지 못함") ;; *) _dgn3=모름 ;; esac
+    case "$_dgn3" in "채널 149를 쓸 수 없음(나라 규칙)"|"40MHz 설정을 받지 않음"|"드라이버가 AP 모드를 받지 않음"|"인터페이스를 시작하지 못함"|"채널을 드라이버 목록에서 찾지 못함"|"DFS가 아닌 5GHz 채널을 쓸 수 없음") ;; *) _dgn3=모름 ;; esac
     _dgnp="이어서 꺼짐 ${_dgn2}번(이유 $_dgn3)"; fi
   # 배포판: 이 칸(dongle_info)은 비공개 파일에만 들어간다. 판정 결과를 그대로 남긴다
   _dgox=$(echo "${_dgox:-}" | dn_safe)

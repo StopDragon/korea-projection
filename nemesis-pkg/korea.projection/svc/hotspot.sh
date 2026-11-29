@@ -284,6 +284,21 @@ DG_HA_CHANNEL=${DG_HA_CHANNEL:-149}
 DG_HA_HWMODE=${DG_HA_HWMODE:-a}
 DG_HA_HTCAP=${DG_HA_HTCAP-[HT40+][SHORT-GI-20][SHORT-GI-40]}
 DG_HA_COUNTRY=${DG_HA_COUNTRY:-}
+# 1.8.2 베타 2(#704, 소유자 조건 11-29: DFS 채널은 절대 쓰지 않음, dongle.md 17절): 동글 길에서 드라이버가 149를 받지 않으면
+# 아래 순서로 내려간다. 모두 DFS가 아닌 채널이고 HT40+ 짝(+4)도 DFS가 아니다(149→153, 157→161, 36→40, 44→48).
+# 40MHz 폭은 그대로 둔다(위 주석: 20MHz는 아이폰 자동 연결 문제). 52~64·100~144는 목록에 넣지 않고, 넣어도 dg_ch_next가 고르지 않는다
+DG_HA_CHLIST=${DG_HA_CHLIST:-149 157 36 44}
+# DFS가 아닌 5GHz 채널인가(UNII-1 36~48, UNII-3 149~161)
+dg_ch_nodfs() { case "$1" in 36|40|44|48|149|153|157|161) return 0 ;; esac; return 1; }
+# 지금 채널($1) 다음 후보를 _dgcn에(고른 채널과 HT40+ 짝이 둘 다 DFS가 아닌 것만). 없으면 빈 값
+dg_ch_next() {
+  _dgcn=; _dgcf=
+  for _dgcc in $DG_HA_CHLIST; do
+    if [ -n "$_dgcf" ] && dg_ch_nodfs "$_dgcc" && dg_ch_nodfs $((_dgcc + 4)); then _dgcn=$_dgcc; return 0; fi
+    [ "$_dgcc" = "$1" ] && _dgcf=1
+  done
+  return 0
+}
 dg_ha_path() { [ "$DG_RUN" = 1 ] && case "$DG_ST" in wait|up|ok) true ;; *) false ;; esac; }
 write_conf() {
   _hch=149; _hhm=a; _hht='[HT40+][SHORT-GI-20][SHORT-GI-40]'; _hcc=
@@ -4378,11 +4393,15 @@ DG_MODS='88x2bu 8851bu'
 DG_CHIPF=${DG_CHIPF:-$BK/dongle.chip}
 DG_MODSELF=${DG_MODSELF:-$BK/dongle.modsel}
 DG_USBDRVN=rtl88x2bu
+DG_MODARG=
 # 모델 이름(DG_MODELS의 셋째 칸) → 모듈 이름. 표에 없는 모델은 88x2bu(1.8.1까지의 동작)
 dg_mod_of() { case "$1" in AX900MINI) echo 8851bu ;; *) echo 88x2bu ;; esac; }
 # 모듈 이름을 정한다(우리 이름이 아니면 88x2bu). USB 드라이버 등록 이름과 다시 붙이기(bind) 경로도 함께
+# 1.8.2 베타 2(#704 GL3HEV, dongle.md 17절): 8851bu는 국가 값이 없으면 세계 공통 계획(0x7F)을 써 5GHz가 모두 수동(NO_IR) 채널이 되고,
+# hostapd가 149번을 못 써 AP가 뜨지 않았다. 한국 계획(KR → 0x28, 149~161 능동)을 insmod 인자로 준다(efuse가 계획을 강제하지 않음).
+# 88x2bu는 지금까지 149로 떴으므로 인자를 바꾸지 않는다
 dg_mod_set() {
-  case "$1" in 8851bu) DG_MOD=8851bu; DG_USBDRVN=rtl8851bu ;; *) DG_MOD=88x2bu; DG_USBDRVN=rtl88x2bu ;; esac
+  case "$1" in 8851bu) DG_MOD=8851bu; DG_USBDRVN=rtl8851bu; DG_MODARG=rtw_country_code=KR ;; *) DG_MOD=88x2bu; DG_USBDRVN=rtl88x2bu; DG_MODARG= ;; esac
   DG_88DRV=${DG_88DRV%/*}/$DG_USBDRVN
 }
 # 우리 모듈 이름인가
@@ -5178,6 +5197,7 @@ DG_NOAP_MAX=${DG_NOAP_MAX:-5}
 DG_HAWHY_AWK='{ l = tolower($0) }
 l ~ /failed to request a scan/ { r = "40MHz 이웃 검색을 드라이버가 거절" }
 l ~ /not allowed|no-ir|no_ir|no ir|could not set channel|disabled channel|dfs/ { r = "채널 149를 쓸 수 없음(나라 규칙)" }
+r == "" && l ~ /not found from the channel list|does not support configured channel/ { r = "채널을 드라이버 목록에서 찾지 못함" }
 r == "" && l ~ /ht40|secondary channel|ht_capab/ { r = "40MHz 설정을 받지 않음" }
 r == "" && l ~ /nl80211|driver/ && l ~ /fail|error|could not/ { r = "드라이버가 AP 모드를 받지 않음" }
 r == "" && l ~ /unable to setup interface|failed to initialize|was not started|wasn.t started/ { r = "인터페이스를 시작하지 못함" }
@@ -5189,7 +5209,16 @@ dg_ap_died() {
   # 정식 2차 리뷰 L4: 이번 hostapd를 띄운 시각(HAPD_T0) 뒤 줄만 본다(지난 실패 줄로 이유를 정하지 않게). 시각을 모르면 모두 본다
   [ -n "$_dgwy" ] || _dgwy=$(logcat -d -v time -s hostapd:V 2>/dev/null | $BB awk -v t0="$HAPD_T0" 't0 == "" || ($1 " " $2) >= t0' 2>/dev/null | $BB awk "$DG_HAWHY_AWK" 2>/dev/null)
   DG_NOAP=$((${DG_NOAP:-0} + 1))
+  # 1.8.2 베타 2(#704, 17절): 채널 탓이면 DFS가 아닌 다음 채널로 설정을 다시 써서 다음 시작에 그 채널로 띄운다(꺼진 횟수는 그대로 셈).
+  # 후보가 다 떨어지면 이유를 바꿔 남기고 지금처럼 꺼진 횟수로 멈춘다
+  _dgcw=
+  case "$_dgwy" in "채널 149를 쓸 수 없음(나라 규칙)"|"채널을 드라이버 목록에서 찾지 못함")
+    dg_ch_next "$DG_HA_CHANNEL"
+    if [ -n "$_dgcn" ]; then _dgcw="동글: 5GHz ${DG_HA_CHANNEL}번을 쓸 수 없어 ${_dgcn}번(40MHz, DFS 아님)으로 바꿔 다시 띄움"; DG_HA_CHANNEL=$_dgcn; write_conf
+    else _dgwy="DFS가 아닌 5GHz 채널을 쓸 수 없음"; _dgcw="동글: DFS가 아닌 5GHz 채널(${DG_HA_CHLIST}, 40MHz)을 모두 쓸 수 없어 더 바꾸지 않음"; fi ;;
+  esac
   log "동글: 우리 AP(hostapd)가 동글 wlan0에서 꺼짐(이어서 ${DG_NOAP}/${DG_NOAP_MAX}번, 이유 ${_dgwy:-모름})"
+  [ -n "$_dgcw" ] && log "$_dgcw"
   echo "${BID:-none} $DG_NOAP ${_dgwy:-모름}" 2>/dev/null > $W/dongle.noap
   # 정식 F5(beta3-reports 9장): tcc803x에서 부팅 때 없던 동글(insmod 뒤 처음 꽂음)은 이 부팅 hostapd가 모두 4초 안에 꺼졌고(17/17),
   # 꽂은 채 재부팅하면 모두 떴다(4/4). 그래서 그 꼴의 첫 실패에서 바로 멈추고 재부팅을 안내한다. 다음 부팅의 이른 가드가 걸리게
@@ -6315,7 +6344,8 @@ dg_start() {
   dg_stage insmod; dg_step "ins-start dongle=$_dgiu"
   # insmod는 뒤에서 돌린다(커널 안에서 멈추면 서비스까지 멈추지 않게). 결과 "<boot_id> <돌려준 값> <묶음>"은 tmp→mv로 쓴다
   # 시험판 4: 8차(2h)와 같은 인자(두 번째 이름 kpp%d — 드라이버가 둘째 장치를 만들 때 wlan 이름과 겹치지 않게)
-  ( "$INSMOD_SYS" "$_dgk" ifname=$DG_IFNAME if2name=kpp%d >/dev/null 2>&1; echo "$BID $? $DG_G" 2>/dev/null > $DG_RCF.tmp && $BB mv -f $DG_RCF.tmp $DG_RCF ) &
+  # 1.8.2 베타 2: 8851bu만 국가 인자(DG_MODARG, dg_mod_set이 정함)를 더한다. 비어 있으면 인자 없음(88x2bu는 예전 그대로)
+  ( "$INSMOD_SYS" "$_dgk" ifname=$DG_IFNAME if2name=kpp%d $DG_MODARG >/dev/null 2>&1; echo "$BID $? $DG_G" 2>/dev/null > $DG_RCF.tmp && $BB mv -f $DG_RCF.tmp $DG_RCF ) &
   # 끝나는 조건: 결과 파일 또는 DG_WAIT초(기본 10초)
   _dgw=0
   while [ ! -f $DG_RCF ] && [ $_dgw -lt ${DG_WAIT:-10} ]; do sleep 1 & wait $!; _dgw=$((_dgw + 1)); done
