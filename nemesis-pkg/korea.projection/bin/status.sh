@@ -208,12 +208,20 @@ LCTMP=${LCTMP:-$W/logcat.tmp}
 # 배포판: 비공개 파일에 넣을 동글 조사 칸(make_report가 logcat을 받아 둔 동안 만듦)
 DINFO=${DINFO:-$W/dinfo.tmp}
 lcd() { if [ "$LC_ON" = 1 ] && [ -f $LCTMP ]; then $BB cat $LCTMP; else logcat -d -v time 2>/dev/null; fi; }
+# 1.8.2 베타 3(18절 후보 4): 연결 로그에서 빼고 개수만 셀 반복 줄(낱말 하나)
+CPREP=${CPREP-onHandleNaviSLIFG3Info}
 cplog() {
   echo "x" | $BB awk "$KPMASK" >/dev/null 2>&1 || { echo "(이 내비의 busybox로는 가릴 수 없어 넣지 않음)"; return 0; }
   # 디버그 로그의 DROP과 달리 교차로 이름 줄은 버리지 않는다(위치는 KPMASK가 가린다, 반복은 cpdedup이 줄인다)
   _cd='iAPSendMessage\(\) : done with \(0x00\)|iAPSendMessage Command Received|getCANSTatus = true|getCANStatus|pcm_write failed'
   echo x | $BB grep -E "$_cd" >/dev/null 2>&1; [ $? -le 1 ] || _cd='^$'
+  # 1.8.2 베타 3(18절 후보 4, #707, 리뷰 낮음 5 반영): CPREP가 든 줄은 앞 줄(같은 낱말 줄)과 내용이 같으면 빼고 개수만 센다.
+  # 내용 = 그 낱말부터 끝까지에서 "data:" 뒤 첫 3바이트를 뺀 것(#707: 0.2초마다 앞 3바이트만 바뀌고 나머지 21바이트는 430줄 모두 같았음).
+  # 내용이 바뀐 줄(계기판 길안내·목적지 도착 등 신호)은 남기고, 그 앞에 빠진 개수 한 줄을 둔다. cpdedup은 낱말까지 같은 줄만 줄여 이것을 못 함
   lcd | $BB grep -E "$CPTAGS" | $BB grep -v -E "$_cd" \
+    | $BB awk -v r="$CPREP" 'function fl() { if (pd > 0) { print "(앞 줄과 같은 내용 " pd "줄 더: " r ")"; tt += pd; pd = 0 } }
+      r != "" && index($0, r) > 0 { k = substr($0, index($0, r)); sub(/data: *[^ ]+ +[^ ]+ +[^ ]+/, "data:", k); if (k == lk) { pd++; next } fl(); lk = k; print; next }
+      { print } END { fl(); if (tt > 0) print "(반복 줄 줄이기) " r " 줄 가운데 앞 줄과 내용이 같은 " tt "줄은 개수만 남겼습니다" }' \
     | cpdedup | $BB awk -v n=3000 'BEGIN { n = n + 0 } { a[NR % n] = $0 } END { s = NR > n ? NR - n + 1 : 1; for (i = s; i <= NR; i++) print a[i % n] }' \
     | $BB awk "$KPMASK" | lastmask 3000
 }
@@ -544,7 +552,7 @@ dg_step_report() {
   done
   return 0
 }
-# 베타 2(니로 시험판): 동글별 기록(서비스가 $BK/dongle.models에 남김). 모델 이름·판정 결과·무선 카플레이 연결만, 최근 부팅
+# 베타 2(니로 시험판): 동글별 기록(서비스가 $BK/dongle.models에 남김). 모델 이름·판정 결과·무선 프로젝션 연결(1.8.2 베타 3부터 카플레이 또는 AA)만, 최근 부팅
 dg_model_report() {
   echo "- 동글별 기록(동글이 붙은 최근 4부팅):"
   if [ ! -s $DG_MODELF ]; then echo "  - 없음"; return 0; fi
@@ -563,7 +571,7 @@ dg_model_report() {
         for (j = 1; j <= nb; j++) if (border[j] == kb[i]) bi = j
         if (nb - bi >= 4) continue
         lab = (kb[i] == cb) ? "이번 부팅" : ((nb - bi + (border[nb] == cb ? 0 : 1)) "번째 앞 부팅")
-        print "  - " lab ": " mname(km[i]) ", 지원 동글 " otext(oui[key[i]]) ", 무선 카플레이 연결 " (conn[key[i]] ? "예" : "아니요") }
+        print "  - " lab ": " mname(km[i]) ", 지원 동글 " otext(oui[key[i]]) ", 무선 프로젝션 연결 " (conn[key[i]] ? "예" : "아니요") }
     }' $DG_MODELF 2>/dev/null
 }
 # 배포판(소유자 지시 11-23): 공개 리포트(1-report.md)에는 동글의 판단 결과만 싣는다.
@@ -580,12 +588,18 @@ dongle_pub() {
   if [ -s $DG_LASTF ]; then
     $BB awk '{ for (i = 1; i <= NF; i++) { split($i, kv, "="); v[kv[1]] = kv[2] }
       s = (v["sup"] == "yes") ? "예" : (v["sup"] == "no") ? "아니요" : "확인 못 함"; c = (v["conn"] == "yes") ? "예" : "아니요"
-      print "- 마지막 동글 상태: " v["model"] ", 지원 동글 " s ", 무선 연결 " c " (" v["t"] ")" }' $DG_LASTF 2>/dev/null
+      print "- 마지막 동글 상태: " v["model"] ", 지원 동글 " s ", 무선 프로젝션 연결 " c " (" v["t"] ")" }' $DG_LASTF 2>/dev/null
   fi
   # 베타 3(B3-9b): 다시 붙이기 사다리의 마지막 결과(몇 단계에서 됐는지만, 방법·경로는 비공개 파일)
   if [ -s $BK/dongle.ladres ]; then
     _dlp1=; _dlp2=; read _dlp1 _dlp2 < $BK/dongle.ladres 2>/dev/null
-    case "$_dlp2" in 0) echo "- 동글 다시 붙이기(마지막 시도): 안 됨" ;; [1-4]) echo "- 동글 다시 붙이기(마지막 시도): ${_dlp2}단계에서 됨" ;; esac
+    # 1.8.2 베타 3(18절 후보 7, #707): 무엇을 했는지·언제인지 알 수 있게(방법 이름·경로는 그대로 비공개 파일에만)
+    _dlpcb=; read _dlpcb < ${BOOT_ID:-/proc/sys/kernel/random/boot_id} 2>/dev/null
+    _dlpw="지난 부팅"; [ -n "$_dlp1" ] && [ "$_dlp1" = "$_dlpcb" ] && _dlpw="이번 부팅"
+    case "$_dlp2" in
+      0) echo "- 동글 다시 붙이기(동글이 드라이버에 붙지 않아 해 본 것, ${_dlpw}): 네 방법을 다 해 봤지만 붙지 않음" ;;
+      [1-4]) echo "- 동글 다시 붙이기(동글이 드라이버에 붙지 않아 해 본 것, ${_dlpw}): 네 방법 중 ${_dlp2}번째에서 붙음" ;;
+    esac
   fi
 }
 dongle_info() {
@@ -1226,9 +1240,9 @@ report() {
   # 1.7.2(P-17): 이번 부팅(또는 이번 설치) 뒤의 줄만: 서비스가 첫 시작 때 남기는 "$SVC_MARK" 줄 뒤만 본다.
   # 그 줄이 없으면(업데이트 전 기록뿐) 아무 줄도 보이지 않는다. ap.log.1(크기 제한으로 민 앞부분)도 이어서 본다.
   echo "## Wi-Fi·카플레이 연결 기록 (ap.log에서, 이번 부팅·설치 뒤, 마지막 40줄)"
-  echo "- 지금 핫스팟 채널: $($BB awk -F= '$1 == "channel" { c = $2 } $1 == "hw_mode" { m = $2 } END { print (c == "" ? "알 수 없음" : c " (hw_mode=" m ")") }' $CONF 2>/dev/null || echo 알 수 없음) (설정 파일 값, 실제 채널은 아래 'AP 채널' 줄)"
+  echo "- 지금 핫스팟 채널: $($BB awk -F= '$1 == "channel" { c = $2 } $1 == "hw_mode" { m = $2 } END { print (c == "" ? "알 수 없음" : c " (hw_mode=" m ")") }' $CONF 2>/dev/null || echo 알 수 없음) $(if dg_state_inuse; then echo "(설정 파일 값, 동글 차는 아래 'hostapd 시작(5GHz …번, …MHz)' 줄이 띄울 때 설정한 채널·폭)"; else echo "(설정 파일 값, 실제 채널은 아래 'AP 채널' 줄)"; fi)"
   echo '```'
-  [ -f $L ] && $BB cat $L.1 $L 2>/dev/null | $BB grep -E "Wi-Fi: |카플레이 연결 [0-9]|hostapd 시작|이 기록을 더 남기지 않음|$SVC_MARK" \
+  [ -f $L ] && $BB cat $L.1 $L 2>/dev/null | $BB grep -E "Wi-Fi: |카플레이 연결 [0-9]|hostapd 시작|이 기록을 더 남기지 않음|5GHz [0-9]*번을 쓸 수 없어|DFS가 아닌 5GHz 채널|$SVC_MARK" \
     | $BB awk -v m="$SVC_MARK" -v r="$([ -f $L.1 ] && echo 1)" 'index($0, m) > 0 { n = 0; f = 1; next } { n++; l[n % 40] = $0 } END { if (!f) { if (r == 1 && n > 0) print "(이번 부팅 표시 줄이 기록 회전으로 밀려남: 마지막 줄들)"; else exit } s = n > 40 ? n - 39 : 1; for (i = s; i <= n; i++) print l[i % 40] }' | lastmask 40
   echo '```'
   echo

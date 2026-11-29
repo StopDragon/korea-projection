@@ -831,6 +831,9 @@ up() {
   # 시험판 6(F1): 동글 길에서 wlan0이 아직 없으면(꽂기 전·뽑힌 사이) hostapd·dnsmasq를 띄우지 않는다. 띄워도 장치가 없어 바로 끝나고,
   # 그때마다 남긴 "AP 시작" 표시가 다음 부팅의 hang 판정에서 위험 단계로 잡혔다(다섯 번째 A). wlan0이 생기면 다음 점검(또는 깨우기)이 띄운다
   if dg_using && [ ! -d $WLAN ]; then return 0; fi
+  # 1.8.2 베타 3(18절 후보 3, #707): 부품 없는 차(wifi.nopart)가 설치한 부팅이라 동글 길을 건너뛰었으면(skip) wlan0이 생길 수 없다.
+  # 그때 wlan0이 없으면 hostapd·dnsmasq를 띄우지 않는다(띄워도 바로 끝나고 dnsmasq는 예전 방식으로 CPU를 더 씀). 내장 Wi-Fi 차·동글 길은 그대로
+  if [ "$DG_ST" = skip ] && [ -f $BK/wifi.nopart ] && [ ! -d $WLAN ]; then return 0; fi
   # 시험판 6(F3): 동글이 다시 잡혀(순정 resetUSB·바꿔 꽂기) wlan0이 새로 생겼는데 우리 hostapd가 옛 장치를 잡고 있으면 다시 띄운다
   dg_using && { dg_reup_check; [ "$DG_ST" = reupmax ] && return 0; }
   # 배포판(DG-3, 소유자 결정): 지원 동글로 확인되기 전에는(바꿔 꽂은 동글 포함) 동글 wlan0에 우리 AP를 띄우지 않는다
@@ -876,8 +879,16 @@ up() {
         dg_using && { dg_step hapd-die; dg_ap_died; }
       fi
     else
-      nowlan_now || log "hostapd 시작"
-      HA_STARTS=0; HA_DIES=0; DG_NOAP=0
+      # 1.8.2 베타 3(18절 정식 전 2): 동글 길은 띄울 때 설정한 채널·폭(설정 파일 값)을 함께 남긴다(17절 채널 내려가기를 제보로 확인하려는 것).
+      # 드라이버가 실제로 쓰는 채널을 읽은 값은 아니다. 내장 길은 예전 그대로
+      if dg_using; then
+        _hcw=$($BB awk -F= '$1 == "channel" { c = $2 } $1 == "ht_capab" && $2 ~ /HT40/ { w = 40 } END { print (c == "" ? "?" : c) " " (w ? w : 20) }' $CONF 2>/dev/null)
+        case "$_hcw" in *" "*) ;; *) _hcw="? ?" ;; esac
+        nowlan_now || log "hostapd 시작(5GHz ${_hcw% *}번, ${_hcw#* }MHz)"
+      else
+        nowlan_now || log "hostapd 시작"
+      fi
+      HA_STARTS=0; HA_DIES=0; DG_NOAP=0; DG_NOAPOTH=
       dg_kv_bid 2>/dev/null > $W/hapd.any
       # 베타 2 뽑기 기록: 동글 길이면 우리 hostapd를 띄운 uptime(뽑힌 때 "hostapd 시작 뒤 초")
       [ "$DG_RUN" = 1 ] && { dg_up_s; echo "$_dgu ${BID:-none}" 2>/dev/null > $W/hapd.up; dg_using && { dg_step hapd-up; dg_tl ap $_dgu; dg_fast_ok_mark; dg_gbus_save; dg_ifx_save; rm -f $W/dg.plugagain; dg_status_push; }; }
@@ -5009,6 +5020,8 @@ dg_model_tick() {
   # 배포판(R8): 넷째 칸(그 모델을 본 uptime)까지 따로 읽는다(셋만 읽으면 셋째 칸에 넷째가 붙어 연결을 못 셈)
   _dgmc=; _dgmb=; _dgmz=; _dgmw=; [ -f $W/dgmodel.cur ] && read _dgmc _dgmb _dgmz _dgmw < $W/dgmodel.cur 2>/dev/null
   _dgmn=$(cat $CPN 2>/dev/null); case "$_dgmn" in ''|*[!0-9]*) _dgmn=0 ;; esac
+  # 1.8.2 베타 3(dongle.md 18절 정식 전 1): 무선 안드로이드 오토 연결(HA=ok)도 연결로 센다(지원 표 기준: 카플레이 또는 AA 연결)
+  [ "$HA" = ok ] && _dgmn=$((_dgmn + 1))
   if [ "$_dgm1" != "$_dgmc" ] || [ "$_dgmb" != "$BID" ]; then
     # 1.8.2 F-1(#645): 동글별 기록은 기록만 한다. 그 부팅 판정(DG_OUIR, dg_oui_tick이 정하고 dg_oui_gate가 AP 관문에 씀)을 덮지 않게
     # 지금 값을 저장해 두고 이 갈래가 끝날 때 되돌린다(예전에는 판정 ok 1초 뒤 주소를 못 읽은 기록이 unk로 덮어 그 부팅 AP를 막았다)
@@ -5060,7 +5073,7 @@ dg_model_tick() {
     case "$_dgms" in ''|*[!0-9]*|0) return 0 ;; esac
   fi
   if [ "$_dgmn" -gt 0 ] && ! $BB grep -q "^${BID:-none} conn model=$_dgm1\$" $DG_MODELF 2>/dev/null; then
-    echo "${BID:-none} conn model=$_dgm1" 2>/dev/null >> $DG_MODELF; log "동글별 기록: $_dgm1로 무선 카플레이 연결됨"
+    echo "${BID:-none} conn model=$_dgm1" 2>/dev/null >> $DG_MODELF; log "동글별 기록: $_dgm1로 무선 프로젝션 연결됨"
     dg_last "$_dgm1" yes
   fi
   _dgmk=0; [ -f $DG_MODELF ] && _dgmk=$($BB awk 'END { print NR + 0 }' $DG_MODELF 2>/dev/null)
@@ -5209,6 +5222,8 @@ dg_ap_died() {
   # 정식 2차 리뷰 L4: 이번 hostapd를 띄운 시각(HAPD_T0) 뒤 줄만 본다(지난 실패 줄로 이유를 정하지 않게). 시각을 모르면 모두 본다
   [ -n "$_dgwy" ] || _dgwy=$(logcat -d -v time -s hostapd:V 2>/dev/null | $BB awk -v t0="$HAPD_T0" 't0 == "" || ($1 " " $2) >= t0' 2>/dev/null | $BB awk "$DG_HAWHY_AWK" 2>/dev/null)
   DG_NOAP=$((${DG_NOAP:-0} + 1))
+  # 1.8.2 베타 3(리뷰 낮음 1): 이어진 꺼짐 가운데 채널 탓이 아닌 이유(모름 포함)가 하나라도 있었으면 표시(성공하면 지움)
+  case "$_dgwy" in "채널 149를 쓸 수 없음(나라 규칙)"|"채널을 드라이버 목록에서 찾지 못함"|"DFS가 아닌 5GHz 채널을 쓸 수 없음") ;; *) DG_NOAPOTH=1 ;; esac
   # 1.8.2 베타 2(#704, 17절): 채널 탓이면 DFS가 아닌 다음 채널로 설정을 다시 써서 다음 시작에 그 채널로 띄운다(꺼진 횟수는 그대로 셈).
   # 후보가 다 떨어지면 이유를 바꿔 남기고 지금처럼 꺼진 횟수로 멈춘다
   _dgcw=
@@ -5233,7 +5248,10 @@ dg_ap_died() {
   fi
   # 시험판 5: 그 부팅만(막힘 기록 없음). 동글이 wlan0을 잡고 있어 내장으로 못 가므로 무선 없음, 다음 시동에 다시 시도
   if [ $DG_NOAP -ge $DG_NOAP_MAX ]; then
-    stop_ours; rm -f $DG_TRY $BK/dongle.noprobe; $BB sync; DG_ST=noap; dg_state noap "$DG_G"; dg_step noap; dg_bst noap
+    # 1.8.2 베타 3(18절 후보 1): 채널 탓 noap(드라이버는 붙고 AP만 못 띄움)는 바로 길 실패로 세지 않는다(dg_bst가 DG_NOAPCH를 봄)
+    # 리뷰 낮음 1: 마지막 한 번이 아니라 이번에 이어진 꺼짐이 **모두** 채널 탓일 때만(DG_NOAPOTH가 비어 있을 때)
+    DG_NOAPCH=; [ -z "$DG_NOAPOTH" ] && DG_NOAPCH=1
+    stop_ours; rm -f $DG_TRY $BK/dongle.noprobe; $BB sync; DG_ST=noap; dg_state noap "$DG_G"; dg_step noap; dg_bst noap; DG_NOAPCH=
     log "동글: 우리 AP가 ${DG_NOAP_MAX}번 꺼져 이번 부팅은 동글 AP를 그만 띄움 — 다음 시동에 다시 시도"
   fi
   return 0
@@ -5512,6 +5530,8 @@ DG_STEPV=${DG_STEPV:-$BK/dongle.stepv}
 DG_SKIPF=${DG_SKIPF:-$BK/dongle.skipboot}
 DG_LOADING_MSG="동글 드라이버를 올리는 중입니다. 동글은 아직 꽂지 마세요."
 DG_SKIP_MSG="설치한 부팅에는 동글을 쓰지 않습니다. 재부팅해 주세요."
+# 1.8.2 베타 3(18절 후보 2, #707): 설치 마무리(fix_perms)가 도는 동안은 재부팅 버튼이 거절되므로 기다리라는 말을 먼저 한다. 끝나면 위 문구
+DG_SKIP_FIX_MSG="설정을 마무리하는 중입니다. 끝나면 재부팅해 주세요."
 # 지금 단계 이름(1초 기록이 읽음, sync 안 함). 우리가 정한 낱말만
 dg_stage() { echo "$1" 2>/dev/null > $W/dgstage; }
 # 표시 줄: "<uptime> M <낱말들>"을 덧붙이고 sync. 단계 기록 중(dgstep.on, 이번 부팅)일 때만, 한 부팅 200줄까지
@@ -6019,7 +6039,14 @@ dg_boot0() {
   $BB sync
 }
 # 이번 부팅만의 결과 기록($BK/dongle.bst "<boot_id> <상태>", 리뷰 중간 3): 같은 부팅에 서비스가 다시 시작해도(업데이트 포함) 그 결과를 되살린다
-dg_bst() { echo "${BID:-none} $1" 2>/dev/null > $BK/dongle.bst; case "$1" in bcmlate|failboot|noap|nodevstuck|nobind|reupmax) dg_fast_fail "${BID:-none}" ;; esac; }
+# 1.8.2 베타 3(18절 후보 1): 채널 탓 noap(DG_NOAPCH=1)는 바로 길 실패로 세지 않는다. 커널 멈춤(hang)·insmod 실패(failboot)·프로브 실패(nodevstuck·nobind)는 그대로 셈
+dg_bst() {
+  echo "${BID:-none} $1" 2>/dev/null > $BK/dongle.bst
+  case "$1" in
+    noap) if [ "$DG_NOAPCH" = 1 ]; then log "동글: 채널 탓으로 AP를 못 띄운 부팅이라 바로 올리기 실패로 세지 않음"; else dg_fast_fail "${BID:-none}"; fi ;;
+    bcmlate|failboot|nodevstuck|nobind|reupmax) dg_fast_fail "${BID:-none}" ;;
+  esac
+}
 # 서비스가 시작할 때(부팅 +4초, 부팅 끝을 기다리기 전): 동글을 켠 차는 속성을 먼저 세워 모드가 순정 AP를 켜지 않게 한다.
 # settings는 부르지 않는다(이 때는 시스템 서버가 아직 없음). 부팅 번호를 하나 올리고 기록 한 줄
 dg_early() {
@@ -6339,7 +6366,7 @@ dg_start() {
   [ "$DG_FASTWAY" = 1 ] || dg_boot0 pre-ins
   dg_up_s; echo "${BID:-none} $_dgu" 2>/dev/null > $W/dgins.start
   dg_tl ins $_dgu
-  if [ "$DG_FASTWAY" = 1 ]; then echo "${BID:-none}" 2>/dev/null > $BK/dongle.fastb; $BB sync; fi
+  if [ "$DG_FASTWAY" = 1 ]; then echo "${BID:-none}" 2>/dev/null > $BK/dongle.fastb; dg_fast_build_mark; $BB sync; fi
   log "동글 드라이버를 올림($DG_G, $DG_MOD, 이름 $DG_IFNAME)"
   dg_stage insmod; dg_step "ins-start dongle=$_dgiu"
   # insmod는 뒤에서 돌린다(커널 안에서 멈추면 서비스까지 멈추지 않게). 결과 "<boot_id> <돌려준 값> <묶음>"은 tmp→mv로 쓴다
@@ -6371,7 +6398,16 @@ dg_start() {
 DG_FAST=${DG_FAST:-1}
 DG_FAST_MAXFAIL=${DG_FAST_MAXFAIL:-2}
 DG_FASTF=${DG_FASTF:-$BK/dongle.fastfail}
-dg_fast_n() { _dgfn=0; [ -f $DG_FASTF ] && read _dgfn < $DG_FASTF 2>/dev/null; case "$_dgfn" in ''|*[!0-9]*) _dgfn=0 ;; esac; }
+# 1.8.2 베타 3(18절 후보 1, #707, 리뷰 중간 1 반영): 실패 수 파일은 "<수> <빌드 id>"다(예전 꼴 "<수>"도 수를 그대로 읽음).
+# 빌드 id는 패키지 목록(kp-files.md5)의 md5 앞 8자(리포트의 "빌드"와 같음). 수는 판이 바뀌어도 이어 간다(늘 실패하는 차를 업데이트마다
+# 다시 실패하게 두지 않음). 판이 바뀐 뒤 **처음 바로 올린 부팅**($BK/dongle.fastbuild "<빌드 id> <부팅 id>")의 실패만 더하지 않는다
+DG_FASTBF=${DG_FASTBF:-$BK/dongle.fastbuild}
+dg_build_id() { [ -n "$DG_BUILDID" ] && return 0; DG_BUILDID=$($BB md5sum < ${KPLIST:-$APP/bin/kp-files.md5} 2>/dev/null); DG_BUILDID=${DG_BUILDID%% *}; DG_BUILDID=${DG_BUILDID%"${DG_BUILDID#????????}"}; [ -n "$DG_BUILDID" ] || DG_BUILDID=none; }
+dg_fast_n() { _dgfn=0; _dgfv=; [ -f $DG_FASTF ] && read _dgfn _dgfv < $DG_FASTF 2>/dev/null; case "$_dgfn" in ''|*[!0-9]*) _dgfn=0 ;; esac; dg_build_id; return 0; }
+# 바로 올리는 부팅에서: 이 판으로 처음 바로 올리는 부팅이면 그 부팅 id를 적는다(이미 이 판의 기록이 있으면 그대로)
+dg_fast_build_mark() { dg_build_id; _dgfb1=; [ -f $DG_FASTBF ] && read _dgfb1 _dgfb2 < $DG_FASTBF 2>/dev/null; [ "$_dgfb1" = "$DG_BUILDID" ] || echo "$DG_BUILDID ${BID:-none}" 2>/dev/null > $DG_FASTBF; return 0; }
+# $1 부팅이 이 판으로 처음 바로 올린 부팅인가
+dg_fast_first_of_build() { dg_build_id; _dgfb1=; _dgfb2=; [ -f $DG_FASTBF ] && read _dgfb1 _dgfb2 < $DG_FASTBF 2>/dev/null; [ "$_dgfb1" = "$DG_BUILDID" ] && [ -n "$1" ] && [ "$_dgfb2" = "$1" ]; }
 dg_fast_ok() {
   DG_FASTWHY=
   [ "$DG_FAST" = 1 ] || { DG_FASTWHY="바로 올리기 꺼짐"; return 1; }
@@ -6389,7 +6425,12 @@ dg_fast_ok() {
 dg_fast_fail() {
   _dgfb=; [ -f $BK/dongle.fastb ] && read _dgfb < $BK/dongle.fastb 2>/dev/null
   [ -n "$_dgfb" ] && [ "$_dgfb" = "$1" ] || return 0
-  dg_fast_n; echo $((_dgfn + 1)) 2>/dev/null > $DG_FASTF; echo "$1 done" 2>/dev/null > $BK/dongle.fastb; $BB sync
+  dg_fast_n
+  if dg_fast_first_of_build "$1"; then
+    echo "$1 done" 2>/dev/null > $BK/dongle.fastb; $BB sync
+    log "동글: 판이 바뀐 뒤 처음 바로 올린 부팅이 실패로 끝남 — 이번은 더하지 않음(지금 ${_dgfn}번)"; return 0
+  fi
+  echo "$((_dgfn + 1)) $DG_BUILDID" 2>/dev/null > $DG_FASTF; echo "$1 done" 2>/dev/null > $BK/dongle.fastb; $BB sync
   log "동글: 바로 올린 부팅이 실패로 끝남(잇달아 $((_dgfn + 1))번, ${DG_FAST_MAXFAIL}번이면 다음 부팅은 기다림 길)"
 }
 # 바로 올린 부팅에 우리 AP가 뜨면 실패 수를 지운다
@@ -6988,7 +7029,7 @@ dg_kv() {
         _dgw3=; [ -f $DG_RCF ] && read _dgw3 _dgw4 < $DG_RCF 2>/dev/null; dg_up_s
         case "$_dgw2" in ''|*[!0-9]*) ;; *) [ "$_dgw3" != "$_dgw1" ] && [ $((_dgu - _dgw2)) -gt $((${DG_WAIT:-10} + 20)) ] && { _dgl=2; _dgm=$(dg_reboot_msg); } ;; esac
       fi ;;
-    skip) _dgl=1; _dgm=$DG_SKIP_MSG ;;
+    skip) _dgl=1; if fix_running; then _dgm=$DG_SKIP_FIX_MSG; else _dgm=$DG_SKIP_MSG; fi ;;
     # 시험판 5: 그 부팅만의 실패(설정은 그대로, 다음 시동에 다시 시도)
     bcmup) _dgl=1; _dgm=$DG_BCMUP_MSG ;;
     failboot) _dgl=1; _dgm=$DG_FAILBOOT_MSG ;;
