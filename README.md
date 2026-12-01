@@ -10,7 +10,7 @@
 
 ### 후원해 주신 분 💖
 
-아이리어펠님 · Brant님 · 전기차좋아님 · 9c님 · 춘삼님 · 루넨님 · 녹미님 · 부르릉님<!-- sponsors --> · [RYUEK97님](https://github.com/RYUEK97) · [Yoo JiSang님](https://github.com/SpiritLink)<!-- sponsors -->
+아이리어펠님 · Brant님 · 전기차좋아님 · 9c님 · 춘삼님 · 루넨님 · 녹미님 · 부르릉님<!-- sponsors --> · [RYUEK97님](https://github.com/RYUEK97) · [Yoo JiSang님](https://github.com/SpiritLink) · [parkqlsn님](https://github.com/parkqlsn)<!-- sponsors -->
 
 <br>
 
