@@ -172,7 +172,7 @@ Korea Projection과 새 패키지는 함께 설치할 수 없습니다.
 ## 질문·제보는 GitHub에서, 사용자끼리 이야기는 오픈 카톡방에서
 
 - **공식 질문과 차량 제보·버그 신고는 GitHub 이슈로만 받습니다.** [차량 제보](../../issues/new?template=car-report.yml)와 [설치·사용 질문](../../issues/new?template=question.yml) 양식을 써 주세요.
-- **사용자끼리 이야기하는 곳:** [Korea Projection 오픈 카톡방](https://open.kakao.com/o/p58zKvWi).
+- **사용자끼리 이야기하는 곳:** [NEMESIS 한국 사용자 커뮤니티 오픈 카톡방](https://open.kakao.com/o/p58zKvWi).
 - 사용 후기와 팁을 나누는 방입니다. 제작자가 답하는 공식 창구가 아닙니다.
 - 카톡방에 올린 질문·제보는 처리하지 않습니다. 기록이 남지 않고 제보 파일을 확인할 수 없기 때문입니다. 도움이 필요하면 GitHub 이슈로 올려 주세요.
 <br>
@@ -216,7 +216,7 @@ Korea Projection과 새 패키지는 함께 설치할 수 없습니다.
 
 1.8.2에서 1.8.1로 되돌릴 때는 **재부팅한 뒤** 1.8.1을 설치하세요. 동글을 쓰는 차는 재부팅 없이 설치하면 내비 Wi-Fi와 동글이 겹칠 수 있습니다.
 
-NEMESIS Manager의 Package Store에 올라간 판은 최신이 아닐 수 있습니다. 최신 판은 위 방법대로 릴리스의 USB 묶음으로 설치하세요.
+개발을 종료하면서 NEMESIS Manager의 Package Store에서는 내렸습니다. 마지막 버전(1.8.2)은 위 방법대로 릴리스의 USB 묶음으로 설치하세요.
 
 <br>
 
