@@ -180,7 +180,7 @@ Korea Projection과 새 패키지는 함께 설치할 수 없습니다.
 ## 필요한 것
 
 1. **NEMESIS** 1.17.2 이상
-2. **HMG-API** 1.1.0 이상
+2. **HMG-API** 1.1.0 (**더 높은 버전으로 올리지 마세요.** HMG-API가 NEMESIS와 함께 쓰는 것을 더는 확인하지 않기로 했습니다([HMG-API 공지](https://github.com/Open-HMG/HMG-API/discussions/444)). 1.1.0 다음 버전은 이 패키지에서 확인하지 않았습니다.)
 3. **Korea Projection** (이 패키지)
 
 나머지는 Korea Projection이 알아서 갖춥니다.
