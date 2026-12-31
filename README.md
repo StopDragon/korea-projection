@@ -32,7 +32,7 @@ Korea Projection과 새 패키지는 함께 설치할 수 없습니다.
 
 ### 후원해 주신 분 💖
 
-아이리어펠님 · Brant님 · 전기차좋아님 · 9c님 · 춘삼님 · 루넨님 · 녹미님 · 부르릉님<!-- sponsors --> · [parkqlsn님](https://github.com/parkqlsn)<!-- sponsors -->
+아이리어펠님 · Brant님 · 전기차좋아님 · 9c님 · 춘삼님 · 루넨님 · 녹미님 · 부르릉님<!-- sponsors --><!-- sponsors -->
 
 <br>
 
