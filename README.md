@@ -185,7 +185,7 @@ Korea Projection과 새 패키지는 함께 설치할 수 없습니다.
 
 나머지는 Korea Projection이 알아서 갖춥니다.
 - **HMG-API 무선 모드**(1.7.4부터 이름 `Korea Projection: Wireless CarPlay + Android Auto`, 1.7.3까지는 `Wireless CarPlay + Android Auto`로 보입니다. HMG-API 공식 모드와 헷갈리지 않게 이름을 바꿨습니다): 없으면 설치하고, 이 패키지가 넣은 모드가 예전 판이면 새 판으로 바꿉니다. 차주가 일부러 지우거나 꺼 둔 것은 다시 설치하지 않습니다.
-- 넣는 무선 모드는 HMG-API 공식 모드에 한국 차를 더한 **"한국 차 빌드"**입니다. HMG-API 공식판에 한국 차 지원이 아직 없기 때문입니다([VysseCodes/HMG-API#22](https://github.com/VysseCodes/HMG-API/pull/22)). 공식판이 지원하면 공식 모드로 옮깁니다.
+- 넣는 무선 모드는 HMG-API 공식 모드에 한국 차를 더한 **"한국 차 빌드"**입니다. HMG-API 공식판에 한국 차 지원이 아직 없기 때문입니다([VysseCodes/HMG-API#22](https://github.com/Open-HMG/HMG-API/pull/22)). 공식판이 지원하면 공식 모드로 옮깁니다.
 - Korea Projection을 삭제하면 함께 설치했던 무선 모드도 지웁니다.
 
 `wireless.projection` 패키지는 **필요 없습니다.** 설치되어 있으면 먼저 삭제해 주세요. **1.8.1부터는** `wireless.projection`·`projection.tbt`·`enhanced.projection`이 깔려 있으면 NEMESIS가 영어 한 줄(`install blocked …`)로 설치를 거절합니다. 같은 순정 파일을 서로 바꿔 꼬이는 것을 막으려는 것입니다. 그 패키지를 먼저 지우고 재부팅한 뒤 설치하세요. 거절되면 쓰시던 Korea Projection은 그대로 남습니다.
