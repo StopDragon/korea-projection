@@ -1,24 +1,16 @@
 # Korea Projection
 
-## 📢 Korea Projection 개발을 종료합니다 (2026-12-28)
+## 📢 Korea Projection 개발을 계속합니다 (2027-01-02)
 
-이제 한국 차에서도 NEMESIS용 무선 패키지로 무선 카플레이·안드로이드 오토를 쓸 수 있어 개발을 마칩니다.
-**1.8.2가 마지막 버전**이며, 새 기능 추가와 오류 수정은 더 하지 않습니다.
+12월 28일에 개발을 종료한다고 알렸지만, **개발을 계속하기로 했습니다.** 혼란을 드려 죄송합니다.
 
-- **지금 잘 쓰고 계시면** 그대로 쓰셔도 됩니다.
-- **옮기시려면** 정차한 상태에서 아래 순서로 진행하세요.
-  1. NEMESIS를 1.17.4 이상으로 업데이트합니다.
-  2. Korea Projection을 삭제하고 재부팅합니다.
-  3. `wireless.projection`, `projection.carplay-aa`를 차례로 설치하고 재부팅합니다.
-  4. 휴대폰과 차 양쪽에서 블루투스 등록을 지우고 다시 연결합니다.
+- **1.8.2를 쓰고 계시면** 그대로 쓰세요. HMG-API도 지우지 마세요. 1.8.2에 필요합니다.
+- **USB Wi-Fi 동글을 쓰시면** 다른 무선 패키지로 옮기지 마세요. `wireless.projection`과 `projection.carplay-aa`에는 동글 드라이버가 없어 무선 연결이 안 될 수 있습니다.
+- **이미 새 패키지로 옮겨 잘 쓰고 계시면** 되돌리지 않으셔도 됩니다. 새 패키지에 대한 문의는 [NEMESIS](https://github.com/xwtk/hmg_nemesis)에 남겨 주세요.
 
-Korea Projection과 새 패키지는 함께 설치할 수 없습니다.
-새 패키지는 니로에서 확인했으며, 다른 차종에서는 결과가 다를 수 있습니다.
-새 패키지 관련 문의는 [NEMESIS](https://github.com/xwtk/hmg_nemesis)에 남겨 주세요.
+다음 버전은 **2.0.0**입니다. HMG-API 없이 NEMESIS의 무선 패키지와 함께 쓰고, 한국 차에 필요한 동글 지원과 계기판 길안내를 더하는 방향으로 준비하고 있습니다. 아직 차에서 시험하기 전이라 내용은 바뀔 수 있고, 공개 날짜는 정하지 않았습니다. 1.8.2에서 옮기는 방법은 2.0.0과 함께 안내하겠습니다.
 
-기존 [카카오톡 오픈채팅방](https://open.kakao.com/o/p58zKvWi)은 앞으로 NEMESIS 한국 사용자 커뮤니티로 운영됩니다.
-
-그동안 제보하고 도와주신 모든 분께 감사드립니다.
+[카카오톡 오픈채팅방](https://open.kakao.com/o/p58zKvWi)은 NEMESIS 한국 사용자 커뮤니티로 계속 운영됩니다. Korea Projection 질문과 제보는 [GitHub 이슈](https://github.com/StopDragon/korea-projection/issues)로 남겨 주세요.
 
 <br>
 
@@ -216,7 +208,7 @@ Korea Projection과 새 패키지는 함께 설치할 수 없습니다.
 
 1.8.2에서 1.8.1로 되돌릴 때는 **재부팅한 뒤** 1.8.1을 설치하세요. 동글을 쓰는 차는 재부팅 없이 설치하면 내비 Wi-Fi와 동글이 겹칠 수 있습니다.
 
-개발을 종료하면서 NEMESIS Manager의 Package Store에서는 내렸습니다. 마지막 버전(1.8.2)은 위 방법대로 릴리스의 USB 묶음으로 설치하세요.
+NEMESIS Manager의 Package Store에 올라간 버전은 최신이 아닐 수 있습니다. 최신 버전은 위 방법대로 릴리스의 USB 묶음으로 설치하세요.
 
 <br>
 
